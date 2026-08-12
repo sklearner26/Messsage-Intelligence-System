@@ -1,0 +1,25 @@
+message_id,category,confidence_score,reason,masked_message
+MSG_0001,Meeting or Event,0.9092,The zero-shot transformer assigned the highest semantic score to this category.,"For today: Calendar update: family dinner, 2026-09-19 at 10:00, the library."
+MSG_0002,Action Required,0.8561,The zero-shot transformer assigned the highest semantic score to this category.,Can you review the privacy checklist before 2026-09-09?
+MSG_0003,Meeting or Event,0.6708,The zero-shot transformer assigned the highest semantic score to this category.,FYI: Reminder: mentor catch-up happens on 2026-09-16 at 11:00 in the city clinic.
+MSG_0004,General Information,0.9375,The zero-shot transformer assigned the highest semantic score to this category.,One more thing: The training material is on the portal.
+MSG_0005,Sensitive Information,,Sensitive information was detected by the local deterministic PII detector.,"Hi, My home address is [ADDRESS_REDACTED]."
+MSG_0006,General Information,0.9783,The zero-shot transformer assigned the highest semantic score to this category.,Important: The laptop battery is fully charged.
+MSG_0007,Action Required,0.9724,The zero-shot transformer assigned the highest semantic score to this category.,For today: Please reply to the client email by 2026-09-04.
+MSG_0008,General Information,0.9128,The zero-shot transformer assigned the highest semantic score to this category.,Can you help? The building entrance has moved temporarily.
+MSG_0009,Personal Information,0.7568,The zero-shot transformer assigned the highest semantic score to this category.,"For my profile, my emergency contact is my brother."
+MSG_0010,Action Required,0.9486,The zero-shot transformer assigned the highest semantic score to this category.,Can you help? Don't forget to pay the electricity bill; deadline is 2026-09-09.
+MSG_0011,Meeting or Event,0.567,The zero-shot transformer assigned the highest semantic score to this category.,"Just checking—Please join the internship orientation on 2026-09-18, 13:00 at Conference Room 2."
+MSG_0012,General Information,0.8052,The zero-shot transformer assigned the highest semantic score to this category.,FYI: I will send the login details separately.
+MSG_0013,General Information,0.425,The zero-shot transformer assigned the highest semantic score to this category.,One more thing: My card number is 4111 1111 1111 1111-92.
+MSG_0014,Promotional,0.9735,The zero-shot transformer assigned the highest semantic score to this category.,Can you help? Special festival discount on clothing. Use code SAVE17.
+MSG_0015,Promotional,0.9056,The zero-shot transformer assigned the highest semantic score to this category.,Please note: Flash sale on laptops starts at 6 PM. Use code SAVE23.
+MSG_0016,Personal Information,0.761,The zero-shot transformer assigned the highest semantic score to this category.,Just checking—Remember that i drink coffee without sugar.
+MSG_0017,Action Required,0.9279,The zero-shot transformer assigned the highest semantic score to this category.,Can you help? I need you to renew the library book by 2026-09-08.
+MSG_0018,Personal Information,0.9106,The zero-shot transformer assigned the highest semantic score to this category.,One more thing: My recent test result says vitamin D deficiency-97.
+MSG_0019,Action Required,0.9865,The zero-shot transformer assigned the highest semantic score to this category.,Can you help? I need you to review the model results by 2026-09-03.
+MSG_0020,Promotional,0.9208,The zero-shot transformer assigned the highest semantic score to this category.,"Hi, Join our premium plan for exclusive benefits. Use code SAVE19."
+MSG_0021,General Information,0.9235,The zero-shot transformer assigned the highest semantic score to this category.,One more thing: The webinar recording is now available.
+MSG_0022,Personal Information,0.9289,The zero-shot transformer assigned the highest semantic score to this category.,Can you help? Personal note: my favourite language is Python.
+MSG_0023,Meeting or Event,0.9833,The zero-shot transformer assigned the highest semantic score to this category.,"Hi, Calendar update: team stand-up, 2026-09-04 at 15:00, the college auditorium."
+MSG_0024,Personal Information,0.8165,The zero-shot transformer assigned the highest semantic score to this category.,Just checking—I might prefer evening meetings now.
