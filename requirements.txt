@@ -4,5 +4,6 @@ numpy
 scikit-learn
 transformers
 torch
+torchvision
 sentencepiece
 dateparser
