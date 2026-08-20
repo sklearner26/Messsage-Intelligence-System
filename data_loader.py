@@ -127,58 +127,98 @@ def load_messages(uploaded_files):
     return combined
 
 
-def load_mandatory_ids(uploaded_files):
+def load_mandatory_data(uploaded_files, existing_df=None):
     """
-    Load one or more mandatory message ID files.
-    Returns a unified set of string message IDs.
+    Load one or more mandatory files.
+    Returns:
+    - mandatory_ids: set of string message IDs
+    - additional_messages_df: DataFrame of missing mandatory message rows to append if any
     """
     if not uploaded_files:
-        return set()
+        return set(), pd.DataFrame(columns=REQUIRED_COLUMNS)
 
     if not isinstance(uploaded_files, (list, tuple)):
         uploaded_files = [uploaded_files]
 
     mandatory_ids = set()
+    extra_dfs = []
+    existing_ids = set(existing_df["message_id"].astype(str).str.strip()) if existing_df is not None and not existing_df.empty else set()
 
     for file_obj in uploaded_files:
         if file_obj is None:
             continue
 
         try:
+            if hasattr(file_obj, "seek"):
+                file_obj.seek(0)
             dataframe = pd.read_csv(file_obj)
             if dataframe.empty:
                 continue
 
-            columns = {
-                _normalise_column(column): column
-                for column in dataframe.columns
-            }
+            # Check if this is a full message dataset
+            norm_df = normalise_columns(dataframe.copy())
+            has_all_cols = all(col in norm_df.columns for col in REQUIRED_COLUMNS)
 
-            selected = None
-            for alias in ["message id", "message_id", "id", "msg id", "msg_id"]:
-                if alias in columns:
-                    selected = columns[alias]
-                    break
+            if has_all_cols:
+                norm_df["message_id"] = norm_df["message_id"].astype(str).str.strip()
+                norm_df["timestamp"] = pd.to_datetime(norm_df["timestamp"], errors="coerce")
+                norm_df["message"] = norm_df["message"].fillna("").astype(str)
+                norm_df["sender"] = norm_df["sender"].fillna("").astype(str)
 
-            if selected is None:
-                selected = dataframe.columns[0]
+                # Add all IDs to mandatory_ids
+                for mid in norm_df["message_id"]:
+                    if mid:
+                        mandatory_ids.add(mid)
 
-            ids = (
-                dataframe[selected]
-                .dropna()
-                .astype(str)
-                .str.strip()
-                .tolist()
-            )
+                # Check if there are messages not present in existing_ids
+                missing_mask = ~norm_df["message_id"].isin(existing_ids)
+                missing_rows = norm_df[missing_mask]
+                if not missing_rows.empty:
+                    extra_dfs.append(missing_rows)
+            else:
+                # Extract ID column only
+                columns = {
+                    _normalise_column(column): column
+                    for column in dataframe.columns
+                }
 
-            for mid in ids:
-                if mid:
-                    mandatory_ids.add(mid)
+                selected = None
+                for alias in ["message id", "message_id", "id", "msg id", "msg_id"]:
+                    if alias in columns:
+                        selected = columns[alias]
+                        break
+
+                if selected is None:
+                    selected = dataframe.columns[0]
+
+                ids = (
+                    dataframe[selected]
+                    .dropna()
+                    .astype(str)
+                    .str.strip()
+                    .tolist()
+                )
+
+                for mid in ids:
+                    if mid:
+                        mandatory_ids.add(mid)
 
         except Exception:
             pass
 
-    return mandatory_ids
+    if extra_dfs:
+        combined_extras = pd.concat(extra_dfs, ignore_index=True)
+        combined_extras = combined_extras.drop_duplicates(subset=["message_id"], keep="last")
+    else:
+        combined_extras = pd.DataFrame(columns=REQUIRED_COLUMNS)
+
+    return mandatory_ids, combined_extras
+
+
+def load_mandatory_ids(uploaded_files):
+    """Legacy helper returning just the set of mandatory IDs."""
+    ids, _ = load_mandatory_data(uploaded_files)
+    return ids
 
 
 def load_queries(source):
@@ -223,7 +263,6 @@ def load_queries(source):
         return _parse_lines_queries(content.splitlines())
 
     # If it's a file-like object
-    # Try reading as CSV directly first
     try:
         if hasattr(source, "seek"):
             source.seek(0)
@@ -234,7 +273,6 @@ def load_queries(source):
     except Exception:
         pass
 
-    # Try reading text / bytes
     try:
         if hasattr(source, "seek"):
             source.seek(0)
@@ -255,7 +293,6 @@ def _parse_df_queries(df):
     queries = []
     columns_norm = {_normalise_column(col): col for col in df.columns}
 
-    # Find query column
     query_col = None
     for alias in QUERY_TEXT_ALIASES:
         norm = _normalise_column(alias)
@@ -264,10 +301,8 @@ def _parse_df_queries(df):
             break
 
     if query_col is None:
-        # If any column has question mark or longer string, use it
         query_col = df.columns[-1]
 
-    # Find ID column
     id_col = None
     for alias in QUERY_ID_ALIASES:
         norm = _normalise_column(alias)

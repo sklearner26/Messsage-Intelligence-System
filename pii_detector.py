@@ -67,7 +67,9 @@ DETECTORS = [
             r"\b(?:integration\s+token|access\s+token|temporary\s+access\s+token|"
             r"authentication\s+token|auth\s+token|bearer\s+token|api[_ -]?key)\b"
             r"\s*(?:is|=|:|-)?\s*"
-            r"([A-Za-z0-9_.:/+=-]{6,100})",
+            r"([A-Za-z0-9_.:/+=-]{6,100})"
+            r"|"
+            r"\b(tok_[A-Za-z0-9_-]+)\b",
             FLAGS,
         ),
         "Authentication token or API key detected.",
@@ -77,7 +79,7 @@ DETECTORS = [
         re.compile(
             r"\b(?:sample\s+bank\s+account|bank\s+account(?:\s+number)?)\b"
             r"\s*(?:is|=|:|-)?\s*"
-            r"([0-9][0-9 -]{7,28}[0-9])",
+            r"(\d{8,20}(?:-[A-Za-z0-9]+)?)\b",
             FLAGS,
         ),
         "Bank account number detected.",
@@ -85,17 +87,19 @@ DETECTORS = [
     (
         "CREDIT_CARD",
         re.compile(
-            r"(?<!\d)"
-            r"((?:\d[ -]?){13,19})"
-            r"(?!\d)"
+            r"\b(?:card\s+number|credit\s+card|test\s+card(?:\s+number)?)\s*(?:is|=|:|-)?\s*"
+            r"((?:\d{4}[ -]){3}\d{4}(?:-[A-Za-z0-9]+)?|\d{13,19}(?:-[A-Za-z0-9]+)?)"
+            r"|"
+            r"(?<!\d)((?:\d{4}[ -]){3}\d{4}(?:-[A-Za-z0-9]+)?)(?!\d)",
+            FLAGS,
         ),
         "Payment card number detected.",
     ),
     (
         "IDENTIFICATION_NUMBER",
         re.compile(
-            r"\b(?:fictional\s+id\s+number|identification\s+number|"
-            r"identification\s+id|id\s+number|fictional\s+id)\b"
+            r"\b(?:fictional\s+id(?:\s+number)?|identification\s+number|"
+            r"identification\s+id|id\s+number)\b"
             r"\s*(?:is|=|:|-)?\s*"
             r"([A-Za-z0-9][A-Za-z0-9_-]{3,40})",
             FLAGS,
@@ -105,18 +109,18 @@ DETECTORS = [
     (
         "EMAIL_ADDRESS",
         re.compile(
-            r"\b[A-Za-z0-9._%+-]+"
-            r"@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b"
+            r"\b([A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,})\b"
         ),
         "Email address detected.",
     ),
     (
         "PHONE_NUMBER",
         re.compile(
-            r"(?<!\d)"
-            r"(?:\+91[\s-]?)?"
-            r"[6-9]\d{4}[\s-]?\d{5}"
-            r"(?!\d)"
+            r"\b(?:contact(?:\s+me)?\s+on|call(?:\s+me)?\s+on|phone(?:\s+number)?|mobile(?:\s+number)?)\b\s*(?:is|=|:|-)?\s*"
+            r"(\+?\d{1,4}[-\s]?\d{4,5}[-\s]?\d{4,5}(?:-[A-Za-z0-9]+)?|\d{10}(?:-[A-Za-z0-9]+)?)"
+            r"|"
+            r"(?<!\d)((?:\+91[\s-]?)?[6-9]\d{4}[\s-]?\d{5}(?:-[A-Za-z0-9]+)?)(?!\d)",
+            FLAGS,
         ),
         "Phone number detected.",
     ),
@@ -134,29 +138,6 @@ DETECTORS = [
 ]
 
 
-def _digits_only(value):
-    return re.sub(r"\D", "", value)
-
-
-def _valid_card(value):
-    digits = _digits_only(value)
-    if not 13 <= len(digits) <= 19:
-        return False
-
-    total = 0
-    parity = len(digits) % 2
-
-    for index, digit in enumerate(digits):
-        number = int(digit)
-        if index % 2 == parity:
-            number *= 2
-            if number > 9:
-                number -= 9
-        total += number
-
-    return total % 10 == 0
-
-
 def detect_sensitive(message):
     if not message:
         return []
@@ -165,18 +146,14 @@ def detect_sensitive(message):
 
     for entity_type, pattern, reason in DETECTORS:
         for match in pattern.finditer(message):
-            if entity_type == "CREDIT_CARD":
-                value = match.group(1)
-                if not _valid_card(value):
-                    continue
-
-            start, end = match.span(
-                1 if entity_type not in {
-                    "EMAIL_ADDRESS",
-                    "PHONE_NUMBER",
-                    "CREDIT_CARD",
-                } else 0
-            )
+            # Find the active captured group or full match
+            start, end = -1, -1
+            for g_idx in range(1, match.lastindex + 1 if match.lastindex else 1):
+                if match.group(g_idx) is not None:
+                    start, end = match.span(g_idx)
+                    break
+            if start == -1 or start >= end:
+                start, end = match.span()
 
             if start >= end:
                 continue
@@ -184,6 +161,9 @@ def detect_sensitive(message):
             candidates.append((start, end, entity_type, reason))
 
     accepted = []
+
+    # Sort by longest match first to give preference to more specific patterns
+    candidates.sort(key=lambda x: (x[0], -(x[1] - x[0])))
 
     for start, end, entity_type, reason in candidates:
         overlap = any(

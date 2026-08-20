@@ -28,7 +28,7 @@ def process_messages(
     Process messages end-to-end:
     1. Local deterministic PII detection + masking
     2. TF-IDF or Zero-Shot classification
-    3. Task / event extraction
+    3. Task / event extraction with person and deadline resolution
     4. Related-message grouping (chronological & semantic clustering)
     5. Multi-signal Priority calculation
     """
@@ -77,6 +77,7 @@ def process_messages(
         for index, (_, row) in enumerate(batch.iterrows()):
             message_id = str(row["message_id"]).strip()
             timestamp = row["timestamp"]
+            sender = str(row["sender"]).strip()
             masked_message = masked_messages[index]
             detections = pii_data[index]
             prediction = predictions[index]
@@ -120,6 +121,7 @@ def process_messages(
                 message_id,
                 masked_message,
                 timestamp,
+                sender=sender,
             )
 
             for item in items:
@@ -132,7 +134,6 @@ def process_messages(
                         "date_or_deadline": item.date_or_deadline,
                         "time": item.time,
                         "person": item.person,
-                        "priority": item.priority,
                         "source_message_id": message_id,
                         "extraction_reason": item.extraction_reason,
                     }
@@ -160,6 +161,13 @@ def process_messages(
         sensitive_df=sensitive_df,
         groups_df=groups_df,
     )
+
+    # Synchronize priority to tasks_df so both tabs have unified priority values
+    if not tasks_df.empty and not priorities_df.empty:
+        prio_map = dict(zip(priorities_df["item_id"], priorities_df["priority"]))
+        tasks_df["priority"] = tasks_df["item_id"].map(prio_map).fillna("low")
+    elif not tasks_df.empty:
+        tasks_df["priority"] = "low"
 
     return {
         "classification": classification_df,

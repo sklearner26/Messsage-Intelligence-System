@@ -1,7 +1,8 @@
 import streamlit as st
+import pandas as pd
 
 from data_loader import (
-    load_mandatory_ids,
+    load_mandatory_data,
     load_messages,
 )
 
@@ -45,7 +46,7 @@ def main():
         accept_multiple_files=True,
         help=(
             "Upload one or more CSVs containing mandatory "
-            "message IDs. Matching IDs are highlighted "
+            "message IDs or test datasets. Matching IDs are highlighted "
             "in green throughout all result tables."
         ),
     )
@@ -78,7 +79,7 @@ def main():
 
 `CSV Dataset(s) → Unique Deduplication & Chronological Sort → Local Sensitive Data Detection & Masking → Classification → Task/Event Extraction → Thread Grouping → Priority Engine → Intelligent Assistant`
 
-- **Privacy & Security**: Sensitive credentials (passwords, OTPs, PINs, bank accounts, auth tokens) are masked locally before processing.
+- **Privacy & Security**: Sensitive credentials (passwords, OTPs, PINs, bank accounts, auth tokens, addresses) are masked locally before any downstream processing.
 - **Classification**: Local TF-IDF prototype matching or zero-shot transformer.
 - **Priority & Action Engine**: Multi-signal scoring based on deadline proximity, urgency, sender authority, sensitivity, and chronological updates.
 - **Thread Grouping**: Connects multi-message threads across tasks, meetings, and status changes.
@@ -99,8 +100,10 @@ def main():
 
     st.success(f"Loaded {len(dataframe)} unique messages (ordered chronologically).")
 
-    st.subheader("Dataset Preview")
-    preview_columns = ["message_id", "timestamp", "sender", "message"]
+    # Safe dataset preview displaying message metadata only (no raw text/credentials)
+    st.subheader("Dataset Metadata Preview")
+    st.caption("Raw message contents are concealed in preview to protect sensitive credentials and PII.")
+    preview_columns = ["message_id", "timestamp", "sender"]
     available_columns = [col for col in preview_columns if col in dataframe.columns]
 
     st.dataframe(
@@ -133,9 +136,21 @@ def main():
                 progress.progress(min(processed / total, 1.0))
             status.write(f"Processed {processed} / {total} messages...")
 
-        # Load Mandatory IDs from all uploaded mandatory files
+        # Load Mandatory IDs and any missing mandatory messages to process
         try:
-            mandatory_ids = load_mandatory_ids(mandatory_files)
+            mandatory_ids, extra_mandatory_df = load_mandatory_data(
+                mandatory_files, existing_df=dataframe_to_process
+            )
+            if not extra_mandatory_df.empty:
+                dataframe_to_process = pd.concat(
+                    [dataframe_to_process, extra_mandatory_df], ignore_index=True
+                )
+                dataframe_to_process = dataframe_to_process.drop_duplicates(
+                    subset=["message_id"], keep="last"
+                )
+                dataframe_to_process = dataframe_to_process.sort_values(
+                    "timestamp", kind="stable", na_position="last"
+                ).reset_index(drop=True)
         except Exception as error:
             st.error(f"Mandatory Message ID files could not be loaded: {error}")
             return

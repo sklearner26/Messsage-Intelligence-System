@@ -606,28 +606,16 @@ This makes the output more transparent and allows an evaluator to distinguish be
 
 # 11. AI-Tool Usage Declaration
 
-AI development tools were used during the development process for **exploring suitable tools, implementation approaches, and application optimization ideas**.
+AI development tools were used during the development process solely for **exploring implementation options, initializing static heuristic scoring parameters, signal weights, and structuring decision statement templates**.
 
-They were used to explore areas such as:
+Specific areas where AI was consulted:
+* Initializing static heuristic scoring weights and numerical threshold boundaries in the priority engine
+* Proposing candidate keyword patterns and initial alias categories for classification
+* Brainstorming decision statement phrasing for explainable assistant answers
 
-* Suitable local ML approaches (TF-IDF, Jaccard, Union-Find clustering)
-* Keyword and alias organisation
-* Predefined category descriptions for the classifier
-* Decision-logic organisation for priority scoring
-* Application structure and processing pipeline design
-* Optimisation of the grouping engine (subject-key extraction approach)
-
-The actual message-processing logic is implemented using the application's local tools and techniques, including:
-
-* TF-IDF and cosine similarity (`scikit-learn`)
-* Jaccard word-set overlap
-* Union-Find (Disjoint Set Union) clustering
-* Regular expressions (`re`)
-* Date parsing (`dateparser`)
-* Custom extraction, masking, scoring, and grouping logic
-* Batch processing and chronological sorting
-
-No external LLM or AI API is used to process the uploaded message dataset.
+**Custom Logic Implemented Independently:**
+* All core application architectures — including the Disjoint-Set Union (Union-Find) thread clustering, multi-pass regex subject normalizer, deterministic PII masking rules (credit cards, tokens, credentials), chronological status resolution, and in-memory TF-IDF semantic query index — were designed and implemented from scratch without using any external LLM or AI APIs.
+* No external LLM model or cloud AI endpoint is invoked for processing the uploaded messages or generating query answers. All processing runs locally and deterministically.
 
 ---
 

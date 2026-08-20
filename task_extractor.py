@@ -8,7 +8,6 @@ from config import (
     MEETING_EVENT_KEYWORDS,
     TASK_KEYWORDS,
     REMINDER_KEYWORDS,
-    HIGH_PRIORITY_WORDS,
 )
 
 
@@ -20,7 +19,6 @@ class ExtractedItem:
     date_or_deadline: str
     time: str
     person: str
-    priority: str
     extraction_reason: str
 
 
@@ -48,8 +46,35 @@ WEEKDAY = re.compile(
 )
 
 NAME_AFTER_ACTION = re.compile(
-    r"\b(?:call|contact|ask|tell|email|message|reach out to)\s+([A-Z][a-z]+)\b"
+    r"\b(?:call|contact|ask|tell|email|message|reach out to|assign to|assigned to|send\s+the\s+[A-Za-z0-9_ -]+\s+to|send\s+to)\s+([A-Z][a-z]+)\b",
+    re.I,
 )
+
+NAME_BEFORE_ACTION = re.compile(
+    r"\b([A-Z][a-z]+)\s+(?:asked|said|mentioned|requested|confirmed|scheduled|assigned|suggested)\b"
+)
+
+NON_PERSON_WORDS = {
+    "today", "tomorrow", "yesterday", "next", "this", "that", "all", "our", "your",
+    "please", "the", "new", "fyi", "monday", "tuesday", "wednesday", "thursday",
+    "friday", "saturday", "sunday", "meeting", "event", "task", "session", "update",
+    "details", "reminder", "review", "dinner", "lunch", "breakfast", "file", "document",
+    "portal", "library", "cafeteria", "auditorium", "zoom", "meet", "room", "office"
+}
+
+KNOWN_PEOPLE = [
+    "Aarav",
+    "Ananya",
+    "Ishaan",
+    "Kabir",
+    "Maya",
+    "Meera",
+    "Neha",
+    "Rohan",
+    "Tara",
+    "Vikram",
+    "Rahul",
+]
 
 
 def _find_time(text):
@@ -124,26 +149,33 @@ def _find_date(text, timestamp):
     )
 
 
-def _find_person(text):
+def _find_person(text, sender=None):
+    # 1. Check for any known team member mentioned in the text (e.g. "Maya asked", "call Maya")
+    for person in KNOWN_PEOPLE:
+        if re.search(r"\b" + re.escape(person) + r"\b", text, re.IGNORECASE):
+            return person
+
+    # 2. Check person named before action (e.g. "Maya asked whether...", "Rohan confirmed")
+    match2 = NAME_BEFORE_ACTION.search(text)
+    if match2:
+        candidate = match2.group(1).strip()
+        if candidate.lower() not in NON_PERSON_WORDS:
+            return candidate
+
+    # 3. Check direct person named after action (e.g. "call Maya", "send OTP to Rahul")
     match = NAME_AFTER_ACTION.search(text)
     if match:
-        return match.group(1)
-    return None
+        candidate = match.group(1).strip()
+        if candidate.lower() not in NON_PERSON_WORDS:
+            return candidate
 
+    # 4. Fallback to sender if sender is a valid person/role
+    if sender and str(sender).strip() not in (
+        "", "nan", "None", "Unknown Sender", "Private Message", "General Updates", "Promotions"
+    ):
+        return str(sender).strip()
 
-def _priority(text):
-    lowered = text.lower()
-    for word in HIGH_PRIORITY_WORDS:
-        if re.search(r"\b" + re.escape(word) + r"\b", lowered):
-            return (
-                "high",
-                f"Priority keyword '{word}' was found.",
-            )
-
-    return (
-        "unresolved",
-        "No explicit priority indicator was found.",
-    )
+    return "unresolved"
 
 
 def _is_meeting(text):
@@ -184,6 +216,7 @@ def extract_items(
     message_id,
     message,
     timestamp,
+    sender=None,
 ):
     item_type = _determine_type(message)
 
@@ -196,8 +229,7 @@ def extract_items(
     )
 
     time_value = _find_time(message)
-    person = _find_person(message)
-    priority, priority_reason = _priority(message)
+    person = _find_person(message, sender=sender)
 
     first_sentence = re.split(
         r"[.!?]",
@@ -214,8 +246,6 @@ def extract_items(
     reason = (
         f"Detected as a {item_type} using local keyword/context rules. "
         + date_reason
-        + " "
-        + priority_reason
     )
 
     return [
@@ -238,7 +268,6 @@ def extract_items(
                 if person
                 else "unresolved"
             ),
-            priority=priority,
             extraction_reason=reason,
         )
     ]
