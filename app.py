@@ -6,6 +6,7 @@ from data_loader import (
 )
 
 from processor import process_messages
+from assistant import IntelligentAssistant
 
 from ui import (
     show_classification,
@@ -13,37 +14,39 @@ from ui import (
     show_overview,
     show_sensitive,
     show_tasks,
+    show_priorities,
+    show_groups,
+    show_query_assistant,
 )
 
 
 st.set_page_config(
-    page_title="Message Intelligence",
+    page_title="Message Intelligence System",
     page_icon="🔐",
     layout="wide",
 )
 
 
 def main():
-
     show_header()
 
-    st.sidebar.header(
-        "Processing Configuration"
-    )
+    st.sidebar.header("Processing Configuration")
 
-    messages_file = st.sidebar.file_uploader(
+    messages_files = st.sidebar.file_uploader(
         "Upload Messages CSV",
         type=["csv"],
-        help="Upload the main message dataset.",
+        accept_multiple_files=True,
+        help="Upload one or more message CSV datasets.",
     )
 
-    mandatory_file = st.sidebar.file_uploader(
+    mandatory_files = st.sidebar.file_uploader(
         "Mandatory Message IDs (Optional)",
         type=["csv"],
+        accept_multiple_files=True,
         help=(
-            "Optional CSV containing the mandatory "
+            "Upload one or more CSVs containing mandatory "
             "message IDs. Matching IDs are highlighted "
-            "in green throughout the results."
+            "in green throughout all result tables."
         ),
     )
 
@@ -63,88 +66,50 @@ def main():
     batch_size = st.sidebar.selectbox(
         "Batch Size",
         [4, 8, 16, 32],
-        index=[4, 8, 16, 32].index(
-            default_batch
-        ),
+        index=[4, 8, 16, 32].index(default_batch),
     )
 
-    if messages_file is None:
-
-        st.info(
-            "Upload your message CSV dataset "
-            "to begin."
-        )
+    if not messages_files:
+        st.info("Upload one or more message CSV datasets in the sidebar to begin.")
 
         st.markdown(
             """
-### Processing Flow
+### System Workflow
 
-`CSV → Chronological Sort → Local PII Detection → Masking → Classification → Task/Event Extraction → Results`
+`CSV Dataset(s) → Unique Deduplication & Chronological Sort → Local Sensitive Data Detection & Masking → Classification → Task/Event Extraction → Thread Grouping → Priority Engine → Intelligent Assistant`
 
-The application does **not** use an LLM or external AI API.
-
-Classification uses either:
-
-- TF-IDF prototype matching
-- Local zero-shot transformer
-
-Sensitive information detection uses deterministic local regex rules.
-
-The optional Mandatory Message ID file is used only to
-highlight matching message IDs in the result tables.
+- **Privacy & Security**: Sensitive credentials (passwords, OTPs, PINs, bank accounts, auth tokens) are masked locally before processing.
+- **Classification**: Local TF-IDF prototype matching or zero-shot transformer.
+- **Priority & Action Engine**: Multi-signal scoring based on deadline proximity, urgency, sender authority, sensitivity, and chronological updates.
+- **Thread Grouping**: Connects multi-message threads across tasks, meetings, and status changes.
+- **Intelligent Assistant**: Semantic query engine and question answering with grounded evidence.
 """
         )
-
         return
 
     try:
-
-        dataframe = load_messages(
-            messages_file
-        )
-
+        dataframe = load_messages(messages_files)
     except Exception as error:
-
-        st.error(
-            f"Dataset validation failed: {error}"
-        )
-
+        st.error(f"Dataset validation failed: {error}")
         return
 
-    st.success(
-        f"Loaded {len(dataframe)} messages."
-    )
+    if dataframe.empty:
+        st.warning("The uploaded dataset contains no valid message rows.")
+        return
 
-    st.caption(
-        "Messages are processed in chronological order."
-    )
+    st.success(f"Loaded {len(dataframe)} unique messages (ordered chronologically).")
 
-    st.subheader(
-        "Dataset Structure"
-    )
-
-    preview_columns = [
-        "message_id",
-        "timestamp",
-        "sender",
-    ]
-
-    available_columns = [
-        column
-        for column in preview_columns
-        if column in dataframe.columns
-    ]
+    st.subheader("Dataset Preview")
+    preview_columns = ["message_id", "timestamp", "sender", "message"]
+    available_columns = [col for col in preview_columns if col in dataframe.columns]
 
     st.dataframe(
-        dataframe[
-            available_columns
-        ].head(20),
+        dataframe[available_columns].head(15),
         use_container_width=True,
         hide_index=True,
     )
 
     max_messages = len(dataframe)
-
     message_count = st.sidebar.number_input(
         "Messages to Process",
         min_value=1,
@@ -153,175 +118,123 @@ highlight matching message IDs in the result tables.
         step=1,
     )
 
-    dataframe_to_process = (
-        dataframe
-        .head(message_count)
-        .copy()
-    )
+    dataframe_to_process = dataframe.head(message_count).copy()
+
     if st.sidebar.button(
         "Process Dataset",
         type="primary",
         use_container_width=True,
     ):
-
         progress = st.progress(0)
-
         status = st.empty()
 
-        def update_progress(
-            processed,
-            total,
-        ):
-
+        def update_progress(processed, total):
             if total > 0:
+                progress.progress(min(processed / total, 1.0))
+            status.write(f"Processed {processed} / {total} messages...")
 
-                progress.progress(
-                    min(
-                        processed / total,
-                        1.0,
-                    )
-                )
-
-            status.write(
-                f"Processed {processed} / {total}"
-            )
-
+        # Load Mandatory IDs from all uploaded mandatory files
         try:
-
-            if mandatory_file is not None:
-
-                mandatory_ids = load_mandatory_ids(
-                    mandatory_file
-                )
-
-                mandatory_ids = {
-                    str(message_id).strip()
-                    for message_id in mandatory_ids
-                    if str(message_id).strip()
-                }
-
-            else:
-
-                mandatory_ids = set()
-
+            mandatory_ids = load_mandatory_ids(mandatory_files)
         except Exception as error:
-
-            st.error(
-                "Mandatory Message ID file "
-                f"could not be loaded: {error}"
-            )
-
+            st.error(f"Mandatory Message ID files could not be loaded: {error}")
             return
 
         try:
-
-            with st.spinner(
-                "Processing messages..."
-            ):
-
+            with st.spinner("Processing messages through local intelligence pipeline..."):
                 results = process_messages(
                     dataframe_to_process,
                     method,
                     batch_size=batch_size,
-                    progress_callback=(
-                        update_progress
-                    ),
+                    progress_callback=update_progress,
                 )
-
         except Exception as error:
-
-            st.error(
-                "Processing failed."
-            )
-
+            st.error("Processing failed.")
             st.exception(error)
-
             return
 
-        st.session_state[
-            "results"
-        ] = results
+        # Initialize Intelligent Assistant with all outcomes
+        assistant = IntelligentAssistant(
+            classification_df=results.get("classification"),
+            tasks_df=results.get("tasks_events"),
+            sensitive_df=results.get("sensitive"),
+            groups_df=results.get("groups"),
+            priorities_df=results.get("priorities"),
+            messages_df=dataframe_to_process,
+        )
 
-        st.session_state[
-            "mandatory_ids"
-        ] = mandatory_ids
+        st.session_state["results"] = results
+        st.session_state["mandatory_ids"] = mandatory_ids
+        st.session_state["processed_dataframe"] = dataframe_to_process
+        st.session_state["assistant"] = assistant
 
-        st.session_state[
-            "processed_dataframe"
-        ] = dataframe_to_process
+        # Clear any prior query answers for new dataset run
+        if "query_answers" in st.session_state:
+            del st.session_state["query_answers"]
 
         progress.progress(1.0)
-
         status.success(
-            f"Processed "
-            f"{len(dataframe_to_process)} "
-            "messages successfully."
+            f"Processed {len(dataframe_to_process)} messages successfully."
         )
-
-        st.success(
-            "Processing completed."
-        )
+        st.success("Analysis complete. Explore results in the tabs below.")
 
     if "results" not in st.session_state:
-
         return
-    results = st.session_state[
-        "results"
-    ]
 
-    mandatory_ids = st.session_state.get(
-        "mandatory_ids",
-        set(),
+    results = st.session_state["results"]
+    mandatory_ids = st.session_state.get("mandatory_ids", set())
+    processed_dataframe = st.session_state.get(
+        "processed_dataframe", dataframe_to_process
     )
+    assistant = st.session_state.get("assistant")
 
-    processed_dataframe = (
-        st.session_state.get(
-            "processed_dataframe",
-            dataframe_to_process,
+    # If assistant wasn't saved, reconstruct it
+    if assistant is None:
+        assistant = IntelligentAssistant(
+            classification_df=results.get("classification"),
+            tasks_df=results.get("tasks_events"),
+            sensitive_df=results.get("sensitive"),
+            groups_df=results.get("groups"),
+            priorities_df=results.get("priorities"),
+            messages_df=processed_dataframe,
         )
-    )
+        st.session_state["assistant"] = assistant
 
     if mandatory_ids:
-
         st.caption(
-            "🟢 Green Message IDs indicate "
-            "mandatory IDs from the optional "
-            "reference dataset."
+            f"🟢 Highlighted {len(mandatory_ids)} mandatory message IDs throughout all result tables."
         )
 
-    show_overview(
-        processed_dataframe,
-        results,
-    )
+    show_overview(processed_dataframe, results)
 
-    tab1, tab2, tab3 = st.tabs(
+    tab1, tab2, tab3, tab4, tab5, tab6 = st.tabs(
         [
-            "Classification",
+            "Message Classification",
             "Tasks & Events",
+            "Priority & Action Engine",
+            "Related-Message Groups",
             "Sensitive Information",
+            "Intelligent Assistant",
         ]
     )
 
     with tab1:
-
-        show_classification(
-            results,
-            mandatory_ids,
-        )
+        show_classification(results, mandatory_ids)
 
     with tab2:
-
-        show_tasks(
-            results,
-            mandatory_ids,
-        )
+        show_tasks(results, mandatory_ids)
 
     with tab3:
+        show_priorities(results, mandatory_ids)
 
-        show_sensitive(
-            results,
-            mandatory_ids,
-        )
+    with tab4:
+        show_groups(results, mandatory_ids)
+
+    with tab5:
+        show_sensitive(results, mandatory_ids)
+
+    with tab6:
+        show_query_assistant(assistant, mandatory_ids)
 
 
 if __name__ == "__main__":

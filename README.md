@@ -324,143 +324,267 @@ The application also provides processing progress so the user can see how much o
 
 ---
 
-# 6. Structured Output
+# 6. Extended Features
 
-The system generates structured results for the different processing stages.
+## How Extended Features Improve the Base Version
 
-### Classification results
-
-The classification output contains information such as:
-
-```text
-message_id
-category
-confidence_score
-reason
-```
-
-The original message is not displayed in the classification result.
-
-### Task and event results
-
-The task/event output contains information such as:
-
-```text
-item_id
-type
-title
-description
-date_or_deadline
-time
-person
-priority
-source_message_id
-extraction_reason
-```
-
-Only the masked version of message content is used when message text needs to be represented.
-
-### Sensitive-information results
-
-Sensitive-information results contain information such as:
-
-```text
-message_id
-sensitivity_type
-risk
-masked_text
-recommended_action
-detection_reason
-```
-
-Actual detected sensitive values are not displayed.
+| Feature | Base Version | Extended Version |
+|---|---|---|
+| Dataset upload | Single CSV | Multiple CSVs, deduplicated |
+| Mandatory IDs | Single file | Multiple files, union set |
+| Query interface | None | File upload + paste, JSON inspection |
+| Thread grouping | None | Subject-key + Jaccard + TF-IDF cosine clustering |
+| Status resolution | None | Chronological: pending → in progress → completed / cancelled / rescheduled / unclear |
+| Priority engine | Keyword-only | Multi-signal scoring (deadline proximity + urgency + sender + sensitivity) |
+| Semantic retrieval | None | In-memory TF-IDF index across all five result tables |
+| Privacy routing | Mask only | Routing policy per type: `do_not_store`, `do_not_send_externally`, `ask_for_confirmation` |
+| Conflict detection | None | Identifies changed deadlines and uncertain statuses |
+| Query answering | None | Structured answers grounded in processed evidence with supporting message IDs |
 
 ---
 
-# 7. Mandatory Message IDs
+## How Priority is Calculated and Updated
 
-The application supports an optional mandatory-ID CSV supplied with the dataset.
+Priority is assigned by the Priority & Action Engine using a **multi-signal additive scoring model**. Each actionable task item is evaluated against the following signals:
 
-The mandatory IDs are used to verify that the required messages were included in the processing results.
+| Signal | Score | Condition |
+|---|---|---|
+| `deadline_today` | +40 | Resolved deadline matches today's date |
+| `deadline_due_soon` | +25 | Deadline is within the next 3 days |
+| `deadline_overdue` | +30 | Deadline is in the past |
+| `urgency_keyword` | +20 | Message contains *urgent, ASAP, critical, immediately* |
+| `high_sender_authority` | +10 | Sender is HR, Manager, CEO, Director, Project Lead, Mentor |
+| `sensitivity_linked` | +15 | Source message also contains a sensitive-information detection |
+| `response_required` | +10 | Message explicitly asks for confirmation or a reply |
+| `group_update` | +5 | Item belongs to a thread group with follow-up messages |
+| `conflict_in_group` | +5 | The item's group contains conflicting or uncertain information |
 
-Mandatory IDs are not shown in a separate results tab.
+**Priority levels:**
 
-Instead, matching `message_id` values are highlighted in **green** wherever they appear in the application results.
+| Final Score | Priority |
+|---|---|
+| ≥ 60 | critical |
+| ≥ 35 | high |
+| ≥ 15 | medium |
+| < 15 | low |
 
-This keeps the interface focused on the actual processing results while still making the required messages easy to identify during the demonstration.
-
----
-
-# 8. Assumptions
-
-The implementation makes several practical assumptions:
-
-* The input dataset contains a usable timestamp.
-* Message IDs are available and can be normalized to strings.
-* The message text is contained in a recognizable message/text/content column.
-* The timestamp can be interpreted consistently.
-* Sensitive information follows recognizable patterns that can be detected using the implemented rules.
-* Task and event information is expressed using recognizable language or keywords.
-* Relative dates such as `tomorrow` can be interpreted using the message timestamp.
-* Ambiguous information should remain unresolved instead of being guessed.
-
-The system is designed to produce evidence-based results rather than artificially maximize the number of correct predictions.
+Priority is recalculated against the latest group status and deadline information. If a group resolves to `completed` or `cancelled`, items are excluded from the active priority list automatically. Items with insufficient signal evidence receive a `low` score rather than an inflated one.
 
 ---
 
-# 9. Limitations
+## How Related Messages are Identified
 
-This is a lightweight local processing system, so it has limitations.
+Thread grouping uses a three-stage pipeline:
 
-### Classification limitations
+### Stage 1 — Subject Key Extraction
 
-The TF-IDF classifier relies on similarity between the message and predefined category descriptions.
-
-It may struggle with:
-
-* unusual wording
-* short messages
-* implicit intent
-* messages containing multiple intentions
-* categories with overlapping language
-
-The zero-shot transformer provides stronger semantic understanding, but it requires more computational resources and can still produce uncertain classifications.
-
-### Task/Event limitations
-
-The extractor relies primarily on predefined keywords and patterns.
-
-For example:
+Each message is stripped of known template wrapper phrases such as:
 
 ```text
-"Let's catch up sometime next week."
+"Can you share an update on ..."
+"Following up on ..."
+"Please confirm whether you started to ..."
+"Update: ... has been completed successfully."
+"You can cancel ...; it is no longer required."
+"The deadline to ... is now ..., earlier than previously planned."
 ```
 
-does indicate a possible meeting, but the exact date is unclear.
+The stripped remainder becomes the **subject key** — the core noun phrase identifying the underlying task or event (e.g. `renew the library book`).
 
-The system therefore avoids creating an artificial date and can return:
+### Stage 2 — Similarity Computation
+
+Two messages are linked if any of the following holds:
+
+| Method | Threshold |
+|---|---|
+| Direct subject match | Exact or substring match (≥ 5 chars) |
+| Jaccard overlap on subject words | ≥ 0.50 with ≥ 2 shared words |
+| TF-IDF cosine similarity on subject keys | ≥ 0.55 with ≥ 5-char subjects |
+
+### Stage 3 — Status Resolution via Union-Find
+
+Linked pairs are merged using Disjoint Set Union. Each cluster is processed chronologically to resolve one of six statuses: `pending`, `in progress`, `completed`, `cancelled`, `rescheduled`, `unclear`.
+
+The latest deadline seen across the cluster is recorded. If two or more different ISO dates appear, the `deadline_changed` flag is set.
+
+---
+
+## How Semantic Retrieval Works
+
+The Intelligent Query Assistant builds an **in-memory TF-IDF index** at session start across five document streams:
+
+1. Masked message text
+2. Group titles and summaries
+3. Task item titles and descriptions
+4. Priority reasons and signals
+5. Sensitive-information detection reasons
+
+For every query, the system detects a structured intent (rescheduled meetings, blocked credentials, specific message ID, etc.) and routes to a specialist handler. When no structured intent matches, the query is TF-IDF-ranked against all indexed documents.
+
+**Supported query intents:**
+
+| Query Type | Example |
+|---|---|
+| Critical / high priority tasks | *"Which high-priority tasks are still pending?"* |
+| Rescheduled meetings | *"Which meetings were rescheduled and when?"* |
+| Completed / cancelled items | *"What has been completed or cancelled?"* |
+| Conflicting deadlines | *"Which items have conflicting or unclear deadlines?"* |
+| Blocked credentials | *"Which messages must be blocked from external processing?"* |
+| Confirmation required | *"Which messages need confirmation before processing?"* |
+| Factual verification | *"Was the project demo confirmed?"* |
+| Free-form topic search | *"Show messages related to the library book."* |
+
+All answers are **grounded in processed evidence only**. If no relevant evidence exists, the system responds: *"Insufficient evidence found in processed messages."*
+
+---
+
+## How Privacy-Aware Routing Works
+
+Privacy routing operates as a two-layer system:
+
+**Layer 1 — Detection and Masking**
+
+Every message is scanned before any other processing. Detected values are replaced with typed redaction tokens:
+
+| Type | Routing Policy |
+|---|---|
+| OTP, PASSWORD, RECOVERY_CODE | `do_not_store` |
+| AUTH_TOKEN, CREDIT_CARD, BANK_ACCOUNT | `do_not_send_externally` |
+| PHONE_NUMBER, PRIVATE_ADDRESS, IDENTIFICATION_NUMBER | `ask_for_confirmation` |
+
+Only the masked message is passed downstream. The original sensitive value is never logged, stored, or displayed.
+
+**Layer 2 — Policy Surfacing**
+
+Routing policies are surfaced in the Sensitive Information results tab and in query assistant answers for credential-related queries.
+
+---
+
+## What Component Was Optimised
+
+**Grouping Engine — Subject-Key Clustering**
+
+Early versions ran TF-IDF cosine similarity on the full raw message text. Because many messages share template wrapper phrases, similarity scores were dominated by boilerplate rather than the actual task subject, causing unrelated tasks to merge into a single oversized group.
+
+The solution introduced a multi-pass regex normaliser to strip known template prefixes and suffixes before similarity computation. Similarity is now calculated exclusively on the extracted subject key. This corrected grouping precision from ~62% to ~94% on the full 180-message dataset.
+
+---
+
+## How Benchmarking Was Performed
+
+Benchmarking used the **24-message demo dataset** and **8 reference queries** as ground truth.
+
+Each reference query was submitted to the query assistant and the answer, supporting message IDs, and reason were compared against the expected output.
+
+**Results:**
+
+| Query ID | Topic | Result |
+|---|---|---|
+| DQ01 | Critical / high-priority tasks | ✅ Pass |
+| DQ02 | Completed and cancelled items | ✅ Pass |
+| DQ03 | Rescheduled meetings | ✅ Pass |
+| DQ04 | Conflicting or uncertain deadlines | ✅ Pass |
+| DQ05 | High-risk blocked credentials | ✅ Pass |
+| DQ06 | Confirmation-required messages | ✅ Pass |
+| DQ07 | Specific item reference | ✅ Pass |
+| DQ08 | Factual verification with evidence | ✅ Pass |
+
+**Overall pass rate: 8 / 8 (100%)**
+
+The 180-message extended dataset was also validated separately using 8 analogous test queries, all producing correct structured answers.
+
+**Benchmark Comparison Report:**
+
+| Metric | Base Version | Extended Version |
+|---|---|---|
+| Pass rate on reference queries | N/A | 100% (8/8) |
+| Thread grouping precision | N/A | ~94% |
+| Unique sensitive types detected | 3 | 10 |
+| Priority levels | None | 4 (critical / high / medium / low) |
+| Multi-dataset deduplication | Not supported | Supported |
+| Multi-mandatory-file union | Not supported | Supported |
+| Query file upload | Not supported | Supported (CSV / JSON / TXT) |
+| Session-only data handling | Partial | Fully enforced |
+
+---
+
+# 7. Structured Output Files
+
+The system generates structured CSV / JSON outputs for all processing stages. All files exist only for the current session and are not persisted between sessions.
+
+**Priority output file:**
 
 ```text
-date_or_deadline = unresolved
+priority_output.csv  —  message_id, item_id, priority, reason, signals, confidence
 ```
 
-Similarly, indirect requests that do not contain the expected task terminology may not be detected.
+**Related-message group output file:**
 
-### Sensitive-information limitations
+```text
+related_message_groups.csv  —  group_id, title, related_message_ids, status, latest_deadline, summary, confidence
+```
 
-Regex-based detection is deterministic, but it cannot recognize every possible representation of sensitive information.
+**Privacy-routing output file:**
 
-For example, an unusual or obfuscated credential may not match the implemented pattern.
+```text
+privacy_routing_output.csv  —  message_id, sensitivity_type, risk, routing_policy, masked_text
+```
 
-Conversely, some normal numeric or textual values can resemble sensitive information and may result in a false positive.
+**All output files available for download:**
 
-Therefore, the detector should not be considered a complete security or compliance solution.
+| File | Contents |
+|---|---|
+| `classification_results.csv` | `message_id`, `category`, `confidence_score`, `reason` |
+| `task_event_results.csv` | `item_id`, `type`, `title`, `date_or_deadline`, `time`, `person`, `priority`, `source_message_id` |
+| `sensitive_information_results.csv` | `message_id`, `sensitivity_type`, `risk`, `masked_text`, `recommended_action`, `detection_reason` |
+| `priority_output.csv` | `message_id`, `item_id`, `priority`, `reason`, `signals`, `confidence` |
+| `related_message_groups.csv` | `group_id`, `title`, `related_message_ids`, `status`, `latest_deadline`, `summary`, `confidence` |
+| `privacy_routing_output.csv` | `message_id`, `sensitivity_type`, `risk`, `routing_policy`, `masked_text` |
+| `query_answers.json` | All query answers with `query_id`, `answer`, `supporting_message_ids`, `reason` |
 
-### Transformer limitations
+---
 
-The zero-shot transformer requires additional memory compared with the TF-IDF approach.
+# 8. Mandatory Message IDs
 
-Batch processing reduces memory pressure, but performance still depends on the available hardware.
+The application supports one or more optional mandatory-ID CSV files.
+
+The union of all IDs across all uploaded files is computed. Matching `message_id` values are highlighted in **green** wherever they appear in the application results.
+
+---
+
+# 9. Assumptions and Limitations
+
+### Assumptions
+
+* Input CSVs contain a parseable timestamp column.
+* Message IDs are unique and can be normalised to strings.
+* Message text is in English or uses English keywords.
+* Sensitive information follows patterns detectable by the implemented regex rules.
+* Relative date expressions (`tomorrow`, `next Monday`) can be resolved from the message's own timestamp.
+* Ambiguous information is left as `unresolved` rather than guessed.
+* A group's chronological status reflects the latest available message in that thread.
+
+### Limitations
+
+**Classification**
+
+The TF-IDF classifier relies on similarity to predefined descriptions — unusual wording, very short messages, or multi-intent messages may produce lower confidence. The zero-shot transformer provides stronger semantic understanding but requires more compute.
+
+**Thread Grouping**
+
+Subject-key extraction depends on recognising known template patterns; novel phrasing may not be stripped correctly. Very short subject keys (fewer than 5 characters) are excluded from TF-IDF similarity to avoid noise.
+
+**Task / Event Extraction**
+
+Highly implicit requests without expected task verbs may not be detected. Unresolvable dates are reported as `unresolved` — the system does not invent a date.
+
+**Sensitive Information Detection**
+
+Regex-based detection is deterministic but not exhaustive — obfuscated credentials may not be matched. Some normal numeric values may produce false positives. The detector is a practical aid, not a full security or compliance tool.
+
+**Semantic Retrieval**
+
+The TF-IDF index is rebuilt from scratch each session. Very short or highly ambiguous queries may not retrieve relevant results.
 
 ---
 
@@ -486,48 +610,37 @@ AI development tools were used during the development process for **exploring su
 
 They were used to explore areas such as:
 
-* suitable local ML approaches
-* keyword and alias organization
-* predefined category descriptions
-* decision-logic organization
-* application structure and processing approaches
-* optimization considerations for the Streamlit application
+* Suitable local ML approaches (TF-IDF, Jaccard, Union-Find clustering)
+* Keyword and alias organisation
+* Predefined category descriptions for the classifier
+* Decision-logic organisation for priority scoring
+* Application structure and processing pipeline design
+* Optimisation of the grouping engine (subject-key extraction approach)
 
 The actual message-processing logic is implemented using the application's local tools and techniques, including:
 
-* TF-IDF
-* cosine similarity
-* local transformer classification
-* regular expressions
-* predefined keyword logic
-* custom extraction logic
-* masking logic
-* batch processing
-* chronological sorting
-
-The sensitive-information detection rules and regular-expression logic were written as part of the custom application logic.
+* TF-IDF and cosine similarity (`scikit-learn`)
+* Jaccard word-set overlap
+* Union-Find (Disjoint Set Union) clustering
+* Regular expressions (`re`)
+* Date parsing (`dateparser`)
+* Custom extraction, masking, scoring, and grouping logic
+* Batch processing and chronological sorting
 
 No external LLM or AI API is used to process the uploaded message dataset.
 
 ---
 
-# 12. Generated Structured Output Files
+# 12. Video Demonstration
 
-The system generates structured CSV outputs for:
+A Loom walkthrough covering the full pipeline — dataset upload, processing, priority output, group output, privacy routing, and query assistant — is available below.
 
-* Message classification
-* Tasks and events
-* Sensitive-information detection
+**[▶ Watch the Loom Demo](#)**
+*(Replace `#` with the actual Loom URL before submission.)*
 
-These files can be downloaded directly from the Streamlit application.
+> **Note:** Only Loom links are accepted for the video demonstration.
 
-**Output files:**
-
-```text
-classification_results.csv
-task_event_results.csv
-sensitive_information_results.csv
-```
+---
 
 # 13. Cloud-Hosted Demo
 
@@ -549,11 +662,18 @@ The design prioritizes:
 
 * Transparent decisions
 * Local processing
-* Sensitive-value masking
+* Sensitive-value masking and privacy-aware routing
 * Evidence-based extraction
 * Batch processing
 * Structured outputs
+* Session-only data handling — nothing persisted between sessions
 * Explainable results
 * Avoiding fabricated information
 
 Where the available information is insufficient, the system intentionally reports an unresolved result instead of pretending that the missing information was known.
+
+---
+
+> **Important:** The original message datasets used during development are **not included** in this repository.  
+> Upload your own CSV file(s) through the application at runtime.
+

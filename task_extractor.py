@@ -25,8 +25,7 @@ class ExtractedItem:
 
 
 TIME_12H = re.compile(
-    r"\b(\d{1,2})(?::(\d{2}))?\s*"
-    r"(AM|PM)\b",
+    r"\b(\d{1,2})(?::(\d{2}))?\s*(AM|PM)\b",
     re.I,
 )
 
@@ -44,21 +43,17 @@ RELATIVE = re.compile(
 )
 
 WEEKDAY = re.compile(
-    r"\b(?:next\s+)?"
-    r"(monday|tuesday|wednesday|"
-    r"thursday|friday|saturday|sunday)\b",
+    r"\b(?:next\s+)?(monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b",
     re.I,
 )
 
 NAME_AFTER_ACTION = re.compile(
-    r"\b(?:call|contact|ask|tell|email|message)"
-    r"\s+([A-Z][a-z]+)\b"
+    r"\b(?:call|contact|ask|tell|email|message|reach out to)\s+([A-Z][a-z]+)\b"
 )
 
 
 def _find_time(text):
     match = TIME_12H.search(text)
-
     if match:
         hour = int(match.group(1))
         minute = int(match.group(2) or 0)
@@ -66,26 +61,20 @@ def _find_time(text):
 
         if period == "pm" and hour != 12:
             hour += 12
-
         if period == "am" and hour == 12:
             hour = 0
 
         return f"{hour:02d}:{minute:02d}"
 
     match = TIME_24H.search(text)
-
     if match:
-        return (
-            f"{int(match.group(1)):02d}:"
-            f"{match.group(2)}"
-        )
+        return f"{int(match.group(1)):02d}:{match.group(2)}"
 
     return None
 
 
 def _find_date(text, timestamp):
     match = DATE_ISO.search(text)
-
     if match:
         return (
             match.group(0),
@@ -93,53 +82,40 @@ def _find_date(text, timestamp):
         )
 
     match = RELATIVE.search(text)
-
-    if match and timestamp is not None:
-
-        word = match.group(1).lower()
-
-        delta = (
-            1 if word == "tomorrow" else 0
-        )
-
-        date = (
-            timestamp + timedelta(days=delta)
-        ).date().isoformat()
-
-        return (
-            date,
-            f"The relative date '{word}' "
-            "was resolved using the message timestamp.",
-        )
+    if match and timestamp is not None and str(timestamp) != "NaT":
+        try:
+            word = match.group(1).lower()
+            delta = 1 if word == "tomorrow" else 0
+            date = (timestamp + timedelta(days=delta)).date().isoformat()
+            return (
+                date,
+                f"The relative date '{word}' was resolved using the message timestamp.",
+            )
+        except Exception:
+            pass
 
     match = WEEKDAY.search(text)
-
-    if match and timestamp is not None:
-
-        parsed = dateparser.parse(
-            match.group(0),
-            settings={
-                "RELATIVE_BASE": timestamp,
-                "PREFER_DATES_FROM": "future",
-            },
-        )
-
-        if parsed:
-            return (
-                parsed.date().isoformat(),
-                "A weekday expression was resolved "
-                "using the message timestamp.",
+    if match and timestamp is not None and str(timestamp) != "NaT":
+        try:
+            parsed = dateparser.parse(
+                match.group(0),
+                settings={
+                    "RELATIVE_BASE": timestamp,
+                    "PREFER_DATES_FROM": "future",
+                },
             )
+            if parsed:
+                return (
+                    parsed.date().isoformat(),
+                    "A weekday expression was resolved using the message timestamp.",
+                )
+        except Exception:
+            pass
 
-    if re.search(
-        r"\b(sometime|soon|later|eventually)\b",
-        text,
-        re.I,
-    ):
+    if re.search(r"\b(sometime|soon|later|eventually)\b", text, re.I):
         return (
             None,
-            "The date expression is too vague "
-            "to resolve safely.",
+            "The date expression is too vague to resolve safely.",
         )
 
     return (
@@ -150,21 +126,15 @@ def _find_date(text, timestamp):
 
 def _find_person(text):
     match = NAME_AFTER_ACTION.search(text)
-
     if match:
         return match.group(1)
-
     return None
 
 
 def _priority(text):
     lowered = text.lower()
-
     for word in HIGH_PRIORITY_WORDS:
-        if re.search(
-            r"\b" + re.escape(word) + r"\b",
-            lowered,
-        ):
+        if re.search(r"\b" + re.escape(word) + r"\b", lowered):
             return (
                 "high",
                 f"Priority keyword '{word}' was found.",
@@ -178,39 +148,22 @@ def _priority(text):
 
 def _is_meeting(text):
     lowered = text.lower()
-
-    scheduled = any(
-        phrase in lowered
-        for phrase in [
-            "scheduled",
-            "meeting",
-            "appointment",
-            "interview",
-            "workshop",
-            "conference",
-            "team call",
-            "session",
-        ]
+    return any(
+        re.search(r"\b" + re.escape(keyword) + r"\b", lowered)
+        for keyword in MEETING_EVENT_KEYWORDS
     )
-
-    return scheduled
 
 
 def _is_task(text):
     lowered = text.lower()
-
     return any(
-        re.search(
-            r"\b" + re.escape(keyword) + r"\b",
-            lowered,
-        )
+        re.search(r"\b" + re.escape(keyword) + r"\b", lowered)
         for keyword in TASK_KEYWORDS
     )
 
 
 def _is_reminder(text):
     lowered = text.lower()
-
     return any(
         phrase in lowered
         for phrase in REMINDER_KEYWORDS
@@ -220,13 +173,10 @@ def _is_reminder(text):
 def _determine_type(text):
     if _is_meeting(text):
         return "meeting"
-
     if _is_reminder(text):
         return "reminder"
-
     if _is_task(text):
         return "task"
-
     return None
 
 
@@ -246,12 +196,8 @@ def extract_items(
     )
 
     time_value = _find_time(message)
-
     person = _find_person(message)
-
-    priority, priority_reason = _priority(
-        message
-    )
+    priority, priority_reason = _priority(message)
 
     first_sentence = re.split(
         r"[.!?]",
@@ -260,15 +206,13 @@ def extract_items(
     )[0].strip()
 
     title = first_sentence[:120]
-
     if len(first_sentence) > 120:
         title += "..."
 
     description = message.strip()
 
     reason = (
-        f"Detected as a {item_type} using "
-        "local keyword/context rules. "
+        f"Detected as a {item_type} using local keyword/context rules. "
         + date_reason
         + " "
         + priority_reason

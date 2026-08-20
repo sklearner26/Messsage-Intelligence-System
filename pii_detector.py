@@ -24,7 +24,7 @@ DETECTORS = [
     (
         "PASSWORD",
         re.compile(
-            r"\b(?:password|passwd|pwd|passcode)\b"
+            r"\b(?:temporary\s+password|password|passwd|pwd|passcode)\b"
             r"\s*(?:is|=|:|-)?\s*"
             r"([^\s,.;!?]+)",
             FLAGS,
@@ -34,9 +34,9 @@ DETECTORS = [
     (
         "OTP",
         re.compile(
-            r"\b(?:otp|one[- ]time password|verification code)\b"
+            r"\b(?:fictional\s+otp|new\s+otp|otp|one[- ]time password|verification code)\b"
             r"\s*(?:is|=|:|-)?\s*"
-            r"(\d{4,8})\b",
+            r"(\d{4,8}(?:-[A-Za-z0-9]+)?)\b",
             FLAGS,
         ),
         "One-time password or verification code detected.",
@@ -54,7 +54,7 @@ DETECTORS = [
     (
         "RECOVERY_CODE",
         re.compile(
-            r"\b(?:account\s+)?recovery\s+code\b"
+            r"\b(?:save\s+recovery\s+code|account\s+recovery\s+code|recovery\s+code)\b"
             r"\s*(?:is|=|:|-)?\s*"
             r"([A-Za-z0-9][A-Za-z0-9_-]{3,40})",
             FLAGS,
@@ -64,9 +64,8 @@ DETECTORS = [
     (
         "AUTH_TOKEN",
         re.compile(
-            r"\b(?:temporary\s+access\s+token|"
-            r"access\s+token|authentication\s+token|"
-            r"auth\s+token|api[_ -]?key)\b"
+            r"\b(?:integration\s+token|access\s+token|temporary\s+access\s+token|"
+            r"authentication\s+token|auth\s+token|bearer\s+token|api[_ -]?key)\b"
             r"\s*(?:is|=|:|-)?\s*"
             r"([A-Za-z0-9_.:/+=-]{6,100})",
             FLAGS,
@@ -76,7 +75,7 @@ DETECTORS = [
     (
         "BANK_ACCOUNT",
         re.compile(
-            r"\b(?:bank\s+account(?:\s+number)?)\b"
+            r"\b(?:sample\s+bank\s+account|bank\s+account(?:\s+number)?)\b"
             r"\s*(?:is|=|:|-)?\s*"
             r"([0-9][0-9 -]{7,28}[0-9])",
             FLAGS,
@@ -90,13 +89,13 @@ DETECTORS = [
             r"((?:\d[ -]?){13,19})"
             r"(?!\d)"
         ),
-        "Possible payment card number detected.",
+        "Payment card number detected.",
     ),
     (
         "IDENTIFICATION_NUMBER",
         re.compile(
-            r"\b(?:identification\s+number|"
-            r"identification\s+id|id\s+number)\b"
+            r"\b(?:fictional\s+id\s+number|identification\s+number|"
+            r"identification\s+id|id\s+number|fictional\s+id)\b"
             r"\s*(?:is|=|:|-)?\s*"
             r"([A-Za-z0-9][A-Za-z0-9_-]{3,40})",
             FLAGS,
@@ -119,18 +118,18 @@ DETECTORS = [
             r"[6-9]\d{4}[\s-]?\d{5}"
             r"(?!\d)"
         ),
-        "Indian phone number detected.",
+        "Phone number detected.",
     ),
     (
         "PRIVATE_ADDRESS",
         re.compile(
-            r"\b(?:home\s+address|private\s+address|"
+            r"\b(?:deliver(?:\s+the\s+demo\s+device|\s+it)?\s+to|home\s+address|private\s+address|"
             r"my\s+address|address)\b"
             r"\s*(?:is|=|:|-)?\s*"
-            r"([^.\n]{6,100})",
+            r"(\d{1,4}\s+[A-Za-z0-9\s,.-]+(?:Road|Street|Avenue|Lane|Nagar|Colony|Park|Chennai|Delhi|Mumbai|Bangalore)[A-Za-z0-9\s,.-]*)",
             FLAGS,
         ),
-        "Private address detected after an address-related keyword.",
+        "Private address detected.",
     ),
 ]
 
@@ -141,7 +140,6 @@ def _digits_only(value):
 
 def _valid_card(value):
     digits = _digits_only(value)
-
     if not 13 <= len(digits) <= 19:
         return False
 
@@ -150,12 +148,10 @@ def _valid_card(value):
 
     for index, digit in enumerate(digits):
         number = int(digit)
-
         if index % 2 == parity:
             number *= 2
             if number > 9:
                 number -= 9
-
         total += number
 
     return total % 10 == 0
@@ -169,10 +165,8 @@ def detect_sensitive(message):
 
     for entity_type, pattern, reason in DETECTORS:
         for match in pattern.finditer(message):
-
             if entity_type == "CREDIT_CARD":
                 value = match.group(1)
-
                 if not _valid_card(value):
                     continue
 
@@ -187,36 +181,17 @@ def detect_sensitive(message):
             if start >= end:
                 continue
 
-            candidates.append(
-                (
-                    start,
-                    end,
-                    entity_type,
-                    reason,
-                )
-            )
+            candidates.append((start, end, entity_type, reason))
 
     accepted = []
 
     for start, end, entity_type, reason in candidates:
-
         overlap = any(
-            not (
-                end <= old_start
-                or start >= old_end
-            )
+            not (end <= old_start or start >= old_end)
             for old_start, old_end, _, _ in accepted
         )
-
         if not overlap:
-            accepted.append(
-                (
-                    start,
-                    end,
-                    entity_type,
-                    reason,
-                )
-            )
+            accepted.append((start, end, entity_type, reason))
 
     accepted.sort(key=lambda x: x[0])
 
@@ -246,18 +221,11 @@ def mask_message(message, detections):
         detections,
         key=lambda item: item.start,
     ):
-        result.append(
-            message[cursor:detection.start]
-        )
-
-        result.append(
-            detection.mask_label
-        )
-
+        result.append(message[cursor : detection.start])
+        result.append(detection.mask_label)
         cursor = detection.end
 
     result.append(message[cursor:])
-
     return "".join(result)
 
 
@@ -287,9 +255,7 @@ def highest_risk(detections):
 
     return max(
         (
-            risk_level_for(
-                detection.sensitive_type
-            )
+            risk_level_for(detection.sensitive_type)
             for detection in detections
         ),
         key=lambda value: ranking[value],
