@@ -623,10 +623,9 @@ Specific areas where AI was consulted:
 
 A Loom walkthrough covering the full pipeline — dataset upload, processing, priority output, group output, privacy routing, and query assistant — is available below.
 
-**[▶ Watch the Loom Demo](#)**
-*(Replace `#` with the actual Loom URL before submission.)*
+**[▶ Watch L1 Video Demonstration](https://drive.google.com/file/d/1YEzQvQKuHV9lfrMCZjp2cEkznzGLeWgB/view?usp=drive_link)**
 
-> **Note:** Only Loom links are accepted for the video demonstration.
+**[▶ Watch L2 Video Demonstration](https://drive.google.com/file/d/1DZwK8Ha-WseAon0YohCSpM3hAJSW9URJ/view?usp=sharing)**
 
 ---
 
