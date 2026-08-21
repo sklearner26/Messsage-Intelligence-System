@@ -1,0 +1,170 @@
+message_id,item_id,priority,reason,signals,confidence,score
+MSG_0901,ITEM_001,low,Assigned low priority because a direct response or confirmation is required.,"['response_required', 'conflicting_deadline_information']",0.76,2
+MSG_0902,ITEM_002,medium,Assigned medium priority because a direct response or confirmation is required.,['response_required'],0.88,12
+MSG_0903,ITEM_003,low,Assigned low priority because a direct response or confirmation is required.,"['response_required', 'conflicting_deadline_information']",0.76,2
+MSG_0904,ITEM_004,high,"Assigned high priority because a direct response or confirmation is required, a follow-up message advanced the deadline.","['response_required', 'deadline_updated_by_later_message']",0.76,27
+MSG_0905,ITEM_005,medium,Assigned medium priority because a follow-up message advanced the deadline.,['deadline_updated_by_later_message'],0.88,15
+MSG_0906,ITEM_006,high,"Assigned high priority because a direct response or confirmation is required, a follow-up message advanced the deadline.","['response_required', 'deadline_updated_by_later_message']",0.76,27
+MSG_0907,ITEM_007,low,The referenced task or meeting has already been confirmed as completed in the message history.,"['response_required', 'group_status_completed']",0.91,-43
+MSG_0908,ITEM_008,low,Standard priority: routine item with no urgent indicators or imminent deadlines.,['conflicting_deadline_information'],0.73,-10
+MSG_0909,ITEM_009,medium,Assigned medium priority because a direct response or confirmation is required.,['response_required'],0.88,12
+MSG_0910,ITEM_010,medium,Assigned medium priority because a direct response or confirmation is required.,['response_required'],0.88,12
+MSG_0911,ITEM_011,low,Standard priority: routine item with no urgent indicators or imminent deadlines.,['conflicting_deadline_information'],0.73,-10
+MSG_0912,ITEM_012,low,The referenced task or meeting has been cancelled and is no longer required.,"['response_required', 'group_status_cancelled']",0.91,-48
+MSG_0913,ITEM_013,medium,Assigned medium priority because a direct response or confirmation is required.,['response_required'],0.88,12
+MSG_0914,ITEM_014,low,Standard priority: routine item with no urgent indicators or imminent deadlines.,['conflicting_deadline_information'],0.88,-10
+MSG_0915,ITEM_015,low,Assigned low priority because a direct response or confirmation is required.,"['response_required', 'conflicting_deadline_information']",0.76,2
+MSG_0916,ITEM_016,medium,Assigned medium priority because a direct response or confirmation is required.,['response_required'],0.88,12
+MSG_0917,ITEM_017,medium,Assigned medium priority because a follow-up message advanced the deadline.,['deadline_updated_by_later_message'],0.73,15
+MSG_0918,ITEM_018,low,The referenced task or meeting has already been confirmed as completed in the message history.,"['response_required', 'group_status_completed']",0.91,-43
+MSG_0919,ITEM_019,high,"Assigned high priority because a direct response or confirmation is required, a follow-up message advanced the deadline.","['response_required', 'deadline_updated_by_later_message']",0.76,27
+MSG_0920,ITEM_020,medium,Assigned medium priority because a follow-up message advanced the deadline.,['deadline_updated_by_later_message'],0.73,15
+MSG_0921,ITEM_021,low,Assigned low priority because a direct response or confirmation is required.,"['response_required', 'conflicting_deadline_information']",0.76,2
+MSG_0922,ITEM_022,medium,Assigned medium priority because a direct response or confirmation is required.,['response_required'],0.88,12
+MSG_0923,ITEM_023,low,Standard priority: routine item with no urgent indicators or imminent deadlines.,['conflicting_deadline_information'],0.73,-10
+MSG_0924,ITEM_024,high,"Assigned high priority because a direct response or confirmation is required, a follow-up message advanced the deadline.","['response_required', 'deadline_updated_by_later_message']",0.76,27
+MSG_0925,ITEM_025,high,"Assigned high priority because a direct response or confirmation is required, a follow-up message advanced the deadline.","['response_required', 'deadline_updated_by_later_message']",0.91,27
+MSG_0926,ITEM_026,high,"Assigned high priority because a direct response or confirmation is required, a follow-up message advanced the deadline.","['response_required', 'deadline_updated_by_later_message']",0.76,27
+MSG_0927,ITEM_027,low,The referenced task or meeting has already been confirmed as completed in the message history.,"['response_required', 'group_status_completed']",0.91,-43
+MSG_0928,ITEM_028,low,Assigned low priority because a direct response or confirmation is required.,"['response_required', 'conflicting_deadline_information']",0.76,2
+MSG_0929,ITEM_029,low,Standard priority: routine item with no urgent indicators or imminent deadlines.,[],0.85,0
+MSG_0930,ITEM_030,medium,Assigned medium priority because a direct response or confirmation is required.,['response_required'],0.88,12
+MSG_0931,ITEM_031,low,The referenced task or meeting has already been confirmed as completed in the message history.,['group_status_completed'],0.88,-55
+MSG_0932,ITEM_032,low,Standard priority: routine item with no urgent indicators or imminent deadlines.,['conflicting_deadline_information'],0.88,-10
+MSG_0933,ITEM_033,low,The referenced task or meeting has already been confirmed as completed in the message history.,['group_status_completed'],0.88,-55
+MSG_0934,ITEM_034,low,The referenced task or meeting has been cancelled and is no longer required.,['group_status_cancelled'],0.88,-60
+MSG_0935,ITEM_035,medium,Assigned medium priority because a follow-up message advanced the deadline.,['deadline_updated_by_later_message'],0.88,15
+MSG_0936,ITEM_036,low,The referenced task or meeting has been cancelled and is no longer required.,['group_status_cancelled'],0.88,-60
+MSG_0937,ITEM_037,low,The referenced task or meeting has already been confirmed as completed in the message history.,['group_status_completed'],0.88,-55
+MSG_0938,ITEM_038,low,The referenced task or meeting has been cancelled and is no longer required.,['group_status_cancelled'],0.88,-60
+MSG_0939,ITEM_039,low,Standard priority: routine item with no urgent indicators or imminent deadlines.,['conflicting_deadline_information'],0.88,-10
+MSG_0940,ITEM_040,low,The referenced task or meeting has been cancelled and is no longer required.,['group_status_cancelled'],0.88,-60
+MSG_0941,ITEM_041,low,The referenced task or meeting has already been confirmed as completed in the message history.,['group_status_completed'],0.88,-55
+MSG_0942,ITEM_042,low,Standard priority: routine item with no urgent indicators or imminent deadlines.,['conflicting_deadline_information'],0.73,-10
+MSG_0943,ITEM_043,low,Standard priority: routine item with no urgent indicators or imminent deadlines.,['conflicting_deadline_information'],0.88,-10
+MSG_0944,ITEM_044,low,The referenced task or meeting has been cancelled and is no longer required.,['group_status_cancelled'],0.88,-60
+MSG_0945,ITEM_045,low,The referenced task or meeting has already been confirmed as completed in the message history.,['group_status_completed'],0.88,-55
+MSG_0946,ITEM_046,low,Standard priority: routine item with no urgent indicators or imminent deadlines.,['conflicting_deadline_information'],0.88,-10
+MSG_0947,ITEM_047,low,The referenced task or meeting has already been confirmed as completed in the message history.,['group_status_completed'],0.88,-55
+MSG_0948,ITEM_048,low,Standard priority: routine item with no urgent indicators or imminent deadlines.,['conflicting_deadline_information'],0.73,-10
+MSG_0949,ITEM_049,low,Standard priority: routine item with no urgent indicators or imminent deadlines.,['conflicting_deadline_information'],0.73,-10
+MSG_0950,ITEM_050,low,Standard priority: routine item with no urgent indicators or imminent deadlines.,['conflicting_deadline_information'],0.88,-10
+MSG_0951,ITEM_051,high,"Assigned high priority because the deadline is imminent (due tomorrow or within 2 days), a follow-up message advanced the deadline.","['deadline_due_soon', 'deadline_updated_by_later_message']",0.91,35
+MSG_0952,ITEM_052,high,"Assigned high priority because the deadline is imminent (due tomorrow or within 2 days), a follow-up message advanced the deadline.","['deadline_due_soon', 'deadline_updated_by_later_message']",0.91,35
+MSG_0953,ITEM_053,medium,Assigned medium priority because a follow-up message advanced the deadline.,['deadline_updated_by_later_message'],0.88,15
+MSG_0954,ITEM_054,low,The referenced task or meeting has been cancelled and is no longer required.,['group_status_cancelled'],0.88,-60
+MSG_0955,ITEM_055,medium,Assigned medium priority because a follow-up message advanced the deadline.,['deadline_updated_by_later_message'],0.88,15
+MSG_0956,ITEM_056,low,Standard priority: routine item with no urgent indicators or imminent deadlines.,[],0.85,0
+MSG_0958,ITEM_057,medium,Assigned medium priority because a follow-up message advanced the deadline.,['deadline_updated_by_later_message'],0.88,15
+MSG_0959,ITEM_058,medium,Assigned medium priority because a follow-up message advanced the deadline.,['deadline_updated_by_later_message'],0.88,15
+MSG_0960,ITEM_059,low,Standard priority: routine item with no urgent indicators or imminent deadlines.,[],0.85,0
+MSG_0962,ITEM_060,medium,Assigned medium priority because a follow-up message advanced the deadline.,['deadline_updated_by_later_message'],0.88,15
+MSG_0963,ITEM_061,medium,Assigned medium priority because the deadline is imminent (due tomorrow or within 2 days).,['deadline_due_soon'],0.88,20
+MSG_0964,ITEM_062,high,"Assigned high priority because the deadline is imminent (due tomorrow or within 2 days), a follow-up message advanced the deadline.","['deadline_due_soon', 'deadline_updated_by_later_message']",0.91,35
+MSG_0965,ITEM_063,medium,Assigned medium priority because a follow-up message advanced the deadline.,['deadline_updated_by_later_message'],0.88,15
+MSG_0966,ITEM_064,medium,Assigned medium priority because a follow-up message advanced the deadline.,['deadline_updated_by_later_message'],0.88,15
+MSG_0967,ITEM_065,low,Standard priority: routine item with no urgent indicators or imminent deadlines.,[],0.85,0
+MSG_0968,ITEM_066,low,Standard priority: routine item with no urgent indicators or imminent deadlines.,[],0.85,0
+MSG_0969,ITEM_067,medium,Assigned medium priority because a follow-up message advanced the deadline.,['deadline_updated_by_later_message'],0.88,15
+MSG_0970,ITEM_068,medium,Assigned medium priority because a follow-up message advanced the deadline.,['deadline_updated_by_later_message'],0.88,15
+MSG_0971,ITEM_069,critical,"Assigned critical priority because the deadline has passed / is overdue, it was explicitly marked as urgent.","['deadline_overdue', 'urgent_keyword']",0.91,75
+MSG_0972,ITEM_070,critical,"Assigned critical priority because the deadline is today, a direct response or confirmation is required, a follow-up message advanced the deadline.","['deadline_today', 'response_required', 'deadline_updated_by_later_message']",0.79,62
+MSG_0973,ITEM_071,critical,"Assigned critical priority because the deadline is today, it was explicitly marked as urgent, a follow-up message advanced the deadline.","['deadline_today', 'urgent_keyword', 'deadline_updated_by_later_message']",0.94,80
+MSG_0974,ITEM_072,high,"Assigned high priority because the deadline is imminent (due tomorrow or within 2 days), a follow-up message advanced the deadline.","['deadline_due_soon', 'deadline_updated_by_later_message']",0.91,35
+MSG_0975,ITEM_073,critical,"Assigned critical priority because the deadline is imminent (due tomorrow or within 2 days), it was explicitly marked as urgent, a follow-up message advanced the deadline.","['deadline_due_soon', 'urgent_keyword', 'deadline_updated_by_later_message']",0.79,65
+MSG_0976,ITEM_074,high,"Assigned high priority because a direct response or confirmation is required, a follow-up message advanced the deadline.","['response_required', 'deadline_updated_by_later_message']",0.76,27
+MSG_0977,ITEM_075,low,The referenced task or meeting has already been confirmed as completed in the message history.,"['deadline_overdue', 'urgent_keyword', 'group_status_completed']",0.94,20
+MSG_0978,ITEM_076,high,Assigned high priority because the deadline has passed / is overdue.,"['deadline_overdue', 'conflicting_deadline_information']",0.76,35
+MSG_0979,ITEM_077,low,The referenced task or meeting has already been confirmed as completed in the message history.,"['deadline_today', 'urgent_keyword', 'group_status_completed']",0.94,10
+MSG_0980,ITEM_078,low,Assigned low priority because the deadline is imminent (due tomorrow or within 2 days).,"['deadline_due_soon', 'conflicting_deadline_information']",0.76,10
+MSG_0981,ITEM_079,low,The referenced task or meeting has been cancelled and is no longer required.,"['deadline_due_soon', 'urgent_keyword', 'group_status_cancelled']",0.94,-10
+MSG_0982,ITEM_080,high,"Assigned high priority because a direct response or confirmation is required, a follow-up message advanced the deadline.","['response_required', 'deadline_updated_by_later_message']",0.76,27
+MSG_0983,ITEM_081,low,The referenced task or meeting has already been confirmed as completed in the message history.,"['deadline_overdue', 'urgent_keyword', 'group_status_completed']",0.94,20
+MSG_0984,ITEM_082,high,Assigned high priority because the deadline has passed / is overdue.,"['deadline_overdue', 'conflicting_deadline_information']",0.76,35
+MSG_0985,ITEM_083,low,The referenced task or meeting has been cancelled and is no longer required.,"['deadline_today', 'urgent_keyword', 'group_status_cancelled']",0.94,5
+MSG_0986,ITEM_084,high,"Assigned high priority because the deadline is imminent (due tomorrow or within 2 days), a follow-up message advanced the deadline.","['deadline_due_soon', 'deadline_updated_by_later_message']",0.76,35
+MSG_0987,ITEM_085,low,The referenced task or meeting has been cancelled and is no longer required.,"['deadline_due_soon', 'urgent_keyword', 'group_status_cancelled']",0.94,-10
+MSG_0988,ITEM_086,low,Standard priority: routine item with no urgent indicators or imminent deadlines.,['conflicting_deadline_information'],0.88,-10
+MSG_0989,ITEM_087,critical,"Assigned critical priority because the deadline has passed / is overdue, it was explicitly marked as urgent.","['deadline_overdue', 'urgent_keyword']",0.91,75
+MSG_0990,ITEM_088,high,Assigned high priority because the deadline has passed / is overdue.,"['deadline_overdue', 'conflicting_deadline_information']",0.76,35
+MSG_0992,ITEM_089,low,Standard priority: routine item with no urgent indicators or imminent deadlines.,[],0.85,0
+MSG_0993,ITEM_090,low,Standard priority: routine item with no urgent indicators or imminent deadlines.,['conflicting_deadline_information'],0.88,-10
+MSG_0994,ITEM_091,medium,Assigned medium priority because a direct response or confirmation is required.,['response_required'],0.88,12
+MSG_0995,ITEM_092,low,The referenced task or meeting has already been confirmed as completed in the message history.,['group_status_completed'],0.88,-55
+MSG_0996,ITEM_093,low,Assigned low priority because a direct response or confirmation is required.,"['response_required', 'conflicting_deadline_information']",0.76,2
+MSG_0997,ITEM_094,medium,Assigned medium priority because a direct response or confirmation is required.,['response_required'],0.88,12
+MSG_1000,ITEM_095,low,The referenced task or meeting has already been confirmed as completed in the message history.,['group_status_completed'],0.88,-55
+MSG_1001,ITEM_096,medium,Assigned medium priority because a direct response or confirmation is required.,['response_required'],0.88,12
+MSG_1002,ITEM_097,high,"Assigned high priority because a direct response or confirmation is required, a follow-up message advanced the deadline.","['response_required', 'deadline_updated_by_later_message']",0.76,27
+MSG_1005,ITEM_098,low,Standard priority: routine item with no urgent indicators or imminent deadlines.,[],0.85,0
+MSG_1006,ITEM_099,medium,Assigned medium priority because a direct response or confirmation is required.,['response_required'],0.88,12
+MSG_1007,ITEM_100,low,Standard priority: routine item with no urgent indicators or imminent deadlines.,[],0.85,0
+MSG_1008,ITEM_101,low,Standard priority: routine item with no urgent indicators or imminent deadlines.,['conflicting_deadline_information'],0.88,-10
+MSG_1009,ITEM_102,medium,Assigned medium priority because a direct response or confirmation is required.,['response_required'],0.88,12
+MSG_1010,ITEM_103,low,The referenced task or meeting has already been confirmed as completed in the message history.,['group_status_completed'],0.88,-55
+MSG_1011,ITEM_104,low,Assigned low priority because a direct response or confirmation is required.,"['response_required', 'conflicting_deadline_information']",0.76,2
+MSG_1012,ITEM_105,medium,Assigned medium priority because a direct response or confirmation is required.,['response_required'],0.88,12
+MSG_1013,ITEM_106,medium,Assigned medium priority because a follow-up message advanced the deadline.,['deadline_updated_by_later_message'],0.88,15
+MSG_1014,ITEM_107,low,The referenced task or meeting has been cancelled and is no longer required.,['group_status_cancelled'],0.88,-60
+MSG_1015,ITEM_108,low,The referenced task or meeting has already been confirmed as completed in the message history.,['group_status_completed'],0.88,-55
+MSG_1016,ITEM_109,critical,"Assigned critical priority because the deadline is today, it originates from leadership/management.","['deadline_today', 'sender_authority']",0.91,45
+MSG_1017,ITEM_110,high,"Assigned high priority because the deadline is imminent (due tomorrow or within 2 days), it originates from leadership/management.","['deadline_due_soon', 'sender_authority']",0.91,30
+MSG_1018,ITEM_111,high,"Assigned high priority because the deadline is imminent (due tomorrow or within 2 days), it originates from leadership/management.","['deadline_due_soon', 'sender_authority']",0.91,30
+MSG_1019,ITEM_112,low,Assigned low priority because it originates from leadership/management.,['sender_authority'],0.88,10
+MSG_1020,ITEM_113,high,"Assigned high priority because it originates from leadership/management, a follow-up message advanced the deadline.","['sender_authority', 'deadline_updated_by_later_message']",0.91,25
+MSG_1021,ITEM_114,low,Assigned low priority because it originates from leadership/management.,['sender_authority'],0.88,10
+MSG_1022,ITEM_115,low,Assigned low priority because it originates from leadership/management.,['sender_authority'],0.88,10
+MSG_1023,ITEM_116,low,Assigned low priority because it originates from leadership/management.,['sender_authority'],0.88,10
+MSG_1024,ITEM_117,low,Assigned low priority because it originates from leadership/management.,['sender_authority'],0.88,10
+MSG_1025,ITEM_118,low,Assigned low priority because it originates from leadership/management.,['sender_authority'],0.88,10
+MSG_1026,ITEM_119,critical,"Assigned critical priority because the deadline is today, it originates from leadership/management.","['deadline_today', 'sender_authority']",0.91,45
+MSG_1027,ITEM_120,critical,"Assigned critical priority because the deadline is today, it originates from leadership/management.","['deadline_today', 'sender_authority']",0.91,45
+MSG_1028,ITEM_121,high,"Assigned high priority because the deadline is imminent (due tomorrow or within 2 days), it originates from leadership/management.","['deadline_due_soon', 'sender_authority']",0.91,30
+MSG_1029,ITEM_122,high,"Assigned high priority because the deadline is imminent (due tomorrow or within 2 days), it originates from leadership/management.","['deadline_due_soon', 'sender_authority']",0.91,30
+MSG_1030,ITEM_123,high,"Assigned high priority because it originates from leadership/management, a follow-up message advanced the deadline.","['sender_authority', 'deadline_updated_by_later_message']",0.91,25
+MSG_1031,ITEM_124,low,Assigned low priority because it originates from leadership/management.,['sender_authority'],0.88,10
+MSG_1032,ITEM_125,low,Assigned low priority because it originates from leadership/management.,['sender_authority'],0.88,10
+MSG_1033,ITEM_126,low,Assigned low priority because it originates from leadership/management.,['sender_authority'],0.88,10
+MSG_1034,ITEM_127,low,Assigned low priority because it originates from leadership/management.,['sender_authority'],0.88,10
+MSG_1035,ITEM_128,low,Assigned low priority because it originates from leadership/management.,['sender_authority'],0.88,10
+MSG_1038,ITEM_129,medium,Assigned medium priority because it contains linked sensitive data requiring protection.,['sensitive_information_linked'],0.88,20
+MSG_1040,ITEM_130,medium,Assigned medium priority because it contains linked sensitive data requiring protection.,['sensitive_information_linked'],0.88,20
+MSG_1046,ITEM_131,medium,Assigned medium priority because it contains linked sensitive data requiring protection.,['sensitive_information_linked'],0.88,20
+MSG_1047,ITEM_132,medium,Assigned medium priority because it contains linked sensitive data requiring protection.,['sensitive_information_linked'],0.88,20
+MSG_1048,ITEM_133,medium,Assigned medium priority because it contains linked sensitive data requiring protection.,['sensitive_information_linked'],0.88,20
+MSG_1049,ITEM_134,medium,Assigned medium priority because it contains linked sensitive data requiring protection.,['sensitive_information_linked'],0.88,20
+MSG_1050,ITEM_135,medium,Assigned medium priority because it contains linked sensitive data requiring protection.,['sensitive_information_linked'],0.88,20
+MSG_1051,ITEM_136,low,Standard priority: routine item with no urgent indicators or imminent deadlines.,[],0.85,0
+MSG_1052,ITEM_137,medium,Assigned medium priority because it contains linked sensitive data requiring protection.,['sensitive_information_linked'],0.88,20
+MSG_1053,ITEM_138,medium,Assigned medium priority because it contains linked sensitive data requiring protection.,['sensitive_information_linked'],0.88,20
+MSG_1054,ITEM_139,medium,Assigned medium priority because it contains linked sensitive data requiring protection.,['sensitive_information_linked'],0.88,20
+MSG_1055,ITEM_140,medium,Assigned medium priority because it contains linked sensitive data requiring protection.,['sensitive_information_linked'],0.88,20
+MSG_1057,ITEM_141,medium,Assigned medium priority because a direct response or confirmation is required.,['response_required'],0.88,12
+MSG_1061,ITEM_142,low,Standard priority: routine item with no urgent indicators or imminent deadlines.,['conflicting_deadline_information'],0.73,-10
+MSG_1062,ITEM_143,medium,Assigned medium priority because a direct response or confirmation is required.,['response_required'],0.88,12
+MSG_1063,ITEM_144,medium,"Assigned medium priority because the deadline is imminent (due tomorrow or within 2 days), a direct response or confirmation is required.","['deadline_due_soon', 'response_required', 'conflicting_deadline_information']",0.79,22
+MSG_1064,ITEM_145,low,Standard priority: routine item with no urgent indicators or imminent deadlines.,['conflicting_deadline_information'],0.73,-10
+MSG_1065,ITEM_146,medium,Assigned medium priority because it was explicitly marked as urgent.,"['urgent_keyword', 'conflicting_deadline_information']",0.76,20
+MSG_1066,ITEM_147,low,Standard priority: routine item with no urgent indicators or imminent deadlines.,['conflicting_deadline_information'],0.73,-10
+MSG_1067,ITEM_148,medium,Assigned medium priority because a direct response or confirmation is required.,['response_required'],0.88,12
+MSG_1068,ITEM_149,medium,"Assigned medium priority because the deadline is imminent (due tomorrow or within 2 days), a direct response or confirmation is required.","['deadline_due_soon', 'response_required', 'conflicting_deadline_information']",0.79,22
+MSG_1069,ITEM_150,low,Standard priority: routine item with no urgent indicators or imminent deadlines.,['conflicting_deadline_information'],0.73,-10
+MSG_1070,ITEM_151,medium,Assigned medium priority because it was explicitly marked as urgent.,"['urgent_keyword', 'conflicting_deadline_information']",0.76,20
+DEMO_001,ITEM_152,critical,"Assigned critical priority because the deadline is imminent (due tomorrow or within 2 days), it was explicitly marked as urgent, a direct response or confirmation is required, a follow-up message advanced the deadline.","['deadline_due_soon', 'urgent_keyword', 'response_required', 'deadline_updated_by_later_message']",0.82,77
+DEMO_002,ITEM_153,low,The referenced task or meeting has already been confirmed as completed in the message history.,"['response_required', 'group_status_completed']",0.91,-43
+DEMO_003,ITEM_154,low,Standard priority: routine item with no urgent indicators or imminent deadlines.,['conflicting_deadline_information'],0.73,-10
+DEMO_004,ITEM_155,medium,Assigned medium priority because a direct response or confirmation is required.,['response_required'],0.88,12
+DEMO_005,ITEM_156,medium,Assigned medium priority because a follow-up message advanced the deadline.,['deadline_updated_by_later_message'],0.88,15
+DEMO_006,ITEM_157,low,Assigned low priority because the deadline is imminent (due tomorrow or within 2 days).,"['deadline_due_soon', 'conflicting_deadline_information']",0.76,10
+DEMO_007,ITEM_158,medium,Assigned medium priority because a follow-up message advanced the deadline.,['deadline_updated_by_later_message'],0.88,15
+DEMO_008,ITEM_159,low,The referenced task or meeting has been cancelled and is no longer required.,['group_status_cancelled'],0.88,-60
+DEMO_009,ITEM_160,medium,Assigned medium priority because a follow-up message advanced the deadline.,['deadline_updated_by_later_message'],0.88,15
+DEMO_010,ITEM_161,low,Assigned low priority because it originates from leadership/management.,['sender_authority'],0.88,10
+DEMO_011,ITEM_162,low,Assigned low priority because it originates from leadership/management.,['sender_authority'],0.88,10
+DEMO_014,ITEM_163,high,"Assigned high priority because it originates from leadership/management, it contains linked sensitive data requiring protection.","['sender_authority', 'sensitive_information_linked']",0.91,30
+DEMO_016,ITEM_164,high,"Assigned high priority because a direct response or confirmation is required, a follow-up message advanced the deadline.","['response_required', 'deadline_updated_by_later_message']",0.76,27
+DEMO_017,ITEM_165,high,"Assigned high priority because a direct response or confirmation is required, a follow-up message advanced the deadline.","['response_required', 'deadline_updated_by_later_message']",0.91,27
+DEMO_020,ITEM_166,low,Standard priority: routine item with no urgent indicators or imminent deadlines.,[],0.85,0
+DEMO_021,ITEM_167,low,Standard priority: routine item with no urgent indicators or imminent deadlines.,[],0.85,0
+DEMO_023,ITEM_168,low,Assigned low priority because it originates from leadership/management.,"['sender_authority', 'conflicting_deadline_information']",0.76,0
+DEMO_024,ITEM_169,medium,Assigned medium priority because it contains linked sensitive data requiring protection.,['sensitive_information_linked'],0.88,20

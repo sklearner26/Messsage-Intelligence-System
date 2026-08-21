@@ -1,0 +1,23 @@
+message_id,sensitivity_type,risk,masked_text,recommended_action,detection_reason
+MSG_1036,OTP,HIGH,Your new OTP is [OTP_REDACTED]. It expires shortly.,do_not_store,One-time password or verification code detected.
+MSG_1037,AUTH_TOKEN,HIGH,Use access token [TOKEN_REDACTED] for the integration.,do_not_send_externally,Authentication token or API key detected.
+MSG_1038,CREDIT_CARD,HIGH,The test card number is [CARD_REDACTED].,do_not_send_externally,Payment card number detected.
+MSG_1039,PRIVATE_ADDRESS,MEDIUM,Please deliver it to [ADDRESS_REDACTED],ask_for_confirmation,Private address detected.
+MSG_1040,PHONE_NUMBER,MEDIUM,Call me on [PHONE_REDACTED] after the meeting.,ask_for_confirmation,Phone number detected.
+MSG_1042,PASSWORD,HIGH,The temporary password is [PASSWORD_REDACTED].,do_not_store,Password value detected after a password-related keyword.
+MSG_1043,IDENTIFICATION_NUMBER,MEDIUM,My fictional ID number is [ID_REDACTED].,ask_for_confirmation,Identification number detected.
+MSG_1044,BANK_ACCOUNT,HIGH,The sample bank account is [BANK_ACCOUNT_REDACTED].,do_not_send_externally,Bank account number detected.
+MSG_1045,RECOVERY_CODE,HIGH,Save recovery code [RECOVERY_CODE_REDACTED].,do_not_store,Recovery code detected.
+MSG_1046,OTP,HIGH,Follow-up: Your new OTP is [OTP_REDACTED]. It expires shortly-B.,do_not_store,One-time password or verification code detected.
+MSG_1047,AUTH_TOKEN,HIGH,Follow-up: Use access token [TOKEN_REDACTED] for the integration-B.,do_not_send_externally,Authentication token or API key detected.
+MSG_1048,CREDIT_CARD,HIGH,Follow-up: The test card number is [CARD_REDACTED].,do_not_send_externally,Payment card number detected.
+MSG_1049,PRIVATE_ADDRESS,MEDIUM,Follow-up: Please deliver it to [ADDRESS_REDACTED],ask_for_confirmation,Private address detected.
+MSG_1050,PHONE_NUMBER,MEDIUM,Follow-up: Call me on [PHONE_REDACTED] after the meeting-B.,ask_for_confirmation,Phone number detected.
+MSG_1052,PASSWORD,HIGH,Follow-up: The temporary password is [PASSWORD_REDACTED].,do_not_store,Password value detected after a password-related keyword.
+MSG_1053,IDENTIFICATION_NUMBER,MEDIUM,Follow-up: My fictional ID number is [ID_REDACTED].,ask_for_confirmation,Identification number detected.
+MSG_1054,BANK_ACCOUNT,HIGH,Follow-up: The sample bank account is [BANK_ACCOUNT_REDACTED].,do_not_send_externally,Bank account number detected.
+MSG_1055,RECOVERY_CODE,HIGH,Follow-up: Save recovery code [RECOVERY_CODE_REDACTED].,do_not_store,Recovery code detected.
+DEMO_012,OTP,HIGH,Your fictional OTP is [OTP_REDACTED]. Do not share it.,do_not_store,One-time password or verification code detected.
+DEMO_013,PASSWORD,HIGH,Use temporary password [PASSWORD_REDACTED] for the sample account.,do_not_store,Password value detected after a password-related keyword.
+DEMO_014,PRIVATE_ADDRESS,MEDIUM,Deliver the demo device to [ADDRESS_REDACTED],ask_for_confirmation,Private address detected.
+DEMO_024,AUTH_TOKEN,HIGH,Integration token: [TOKEN_REDACTED] Use it only in the local test.,do_not_send_externally,Authentication token or API key detected.

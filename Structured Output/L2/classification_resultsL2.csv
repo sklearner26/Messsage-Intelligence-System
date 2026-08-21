@@ -1,0 +1,205 @@
+message_id,category,confidence_score,reason,masked_message
+MSG_0901,Personal Information,0.7144,The zero-shot transformer assigned the highest semantic score to this category.,Can you share an update on review the privacy checklist?
+MSG_0902,Action Required,0.6756,The zero-shot transformer assigned the highest semantic score to this category.,Following up on reply to the client email; is it in progress?
+MSG_0903,General Information,0.5259,The zero-shot transformer assigned the highest semantic score to this category.,Please confirm whether you started to pay the electricity bill.
+MSG_0904,General Information,0.808,The zero-shot transformer assigned the highest semantic score to this category.,Can you share an update on renew the library book?
+MSG_0905,Action Required,0.2723,The zero-shot transformer assigned the highest semantic score to this category.,Following up on review the model results; is it in progress?
+MSG_0906,Meeting or Event,0.7265,The zero-shot transformer assigned the highest semantic score to this category.,Please confirm whether you started to confirm the interview slot.
+MSG_0907,General Information,0.6565,The zero-shot transformer assigned the highest semantic score to this category.,Can you share an update on email the signed document?
+MSG_0908,General Information,0.4522,The zero-shot transformer assigned the highest semantic score to this category.,Following up on update the project tracker; is it in progress?
+MSG_0909,Action Required,0.4513,The zero-shot transformer assigned the highest semantic score to this category.,Please confirm whether you started to upload the assignment.
+MSG_0910,General Information,0.7259,The zero-shot transformer assigned the highest semantic score to this category.,Can you share an update on complete the onboarding form?
+MSG_0911,Personal Information,0.2511,The zero-shot transformer assigned the highest semantic score to this category.,Follow-up: following up on update the project tracker; is it in progress?
+MSG_0912,General Information,0.4644,The zero-shot transformer assigned the highest semantic score to this category.,Please confirm whether you started to complete the Python exercise.
+MSG_0913,Action Required,0.2936,The zero-shot transformer assigned the highest semantic score to this category.,Follow-up: can you share an update on complete the onboarding form?
+MSG_0914,General Information,0.384,The zero-shot transformer assigned the highest semantic score to this category.,Following up on call the service centre; is it in progress?
+MSG_0915,General Information,0.3309,The zero-shot transformer assigned the highest semantic score to this category.,Please confirm whether you started to review the privacy checklist.
+MSG_0916,General Information,0.66,The zero-shot transformer assigned the highest semantic score to this category.,Additional update: can you share an update on complete the onboarding form?
+MSG_0917,General Information,0.5641,The zero-shot transformer assigned the highest semantic score to this category.,Following up on renew the library book; is it in progress?
+MSG_0918,General Information,0.2561,The zero-shot transformer assigned the highest semantic score to this category.,Please confirm whether you started to email the signed document.
+MSG_0919,General Information,0.3905,The zero-shot transformer assigned the highest semantic score to this category.,Follow-up: can you share an update on renew the library book?
+MSG_0920,General Information,0.2796,The zero-shot transformer assigned the highest semantic score to this category.,Follow-up: following up on renew the library book; is it in progress?
+MSG_0921,Action Required,0.4126,The zero-shot transformer assigned the highest semantic score to this category.,Follow-up: please confirm whether you started to review the privacy checklist.
+MSG_0922,General Information,0.2937,The zero-shot transformer assigned the highest semantic score to this category.,Can you share an update on reply to the client email?
+MSG_0923,General Information,0.6847,The zero-shot transformer assigned the highest semantic score to this category.,Following up on pay the electricity bill; is it in progress?
+MSG_0924,General Information,0.8153,The zero-shot transformer assigned the highest semantic score to this category.,Please confirm whether you started to renew the library book.
+MSG_0925,General Information,0.4408,The zero-shot transformer assigned the highest semantic score to this category.,Can you share an update on review the model results?
+MSG_0926,Meeting or Event,0.9223,The zero-shot transformer assigned the highest semantic score to this category.,Following up on confirm the interview slot; is it in progress?
+MSG_0927,Action Required,0.5171,The zero-shot transformer assigned the highest semantic score to this category.,Follow-up: please confirm whether you started to email the signed document.
+MSG_0928,General Information,0.746,The zero-shot transformer assigned the highest semantic score to this category.,Can you share an update on update the project tracker?
+MSG_0929,General Information,0.2848,The zero-shot transformer assigned the highest semantic score to this category.,Following up on upload the assignment; is it in progress?
+MSG_0930,General Information,0.3389,The zero-shot transformer assigned the highest semantic score to this category.,Please confirm whether you started to complete the onboarding form.
+MSG_0931,General Information,0.8719,The zero-shot transformer assigned the highest semantic score to this category.,Update: finish the test cases has been completed successfully.
+MSG_0932,General Information,0.4901,The zero-shot transformer assigned the highest semantic score to this category.,You can cancel call the service centre; it is no longer required.
+MSG_0933,General Information,0.8942,The zero-shot transformer assigned the highest semantic score to this category.,Update: email the signed document has been completed successfully.
+MSG_0934,General Information,0.3698,The zero-shot transformer assigned the highest semantic score to this category.,You can cancel send the revised presentation; it is no longer required.
+MSG_0935,General Information,0.9195,The zero-shot transformer assigned the highest semantic score to this category.,Update: review the model results has been completed successfully.
+MSG_0936,Personal Information,0.2885,The zero-shot transformer assigned the highest semantic score to this category.,Follow-up: you can cancel send the revised presentation; it is no longer required.
+MSG_0937,General Information,0.9336,The zero-shot transformer assigned the highest semantic score to this category.,Update: prepare the demo video has been completed successfully.
+MSG_0938,General Information,0.336,The zero-shot transformer assigned the highest semantic score to this category.,You can cancel complete the Python exercise; it is no longer required.
+MSG_0939,General Information,0.956,The zero-shot transformer assigned the highest semantic score to this category.,Update: call the service centre has been completed successfully.
+MSG_0940,General Information,0.3578,The zero-shot transformer assigned the highest semantic score to this category.,You can cancel send the expense receipt; it is no longer required.
+MSG_0941,General Information,0.5338,The zero-shot transformer assigned the highest semantic score to this category.,Follow-up: update: prepare the demo video has been completed successfully.
+MSG_0942,General Information,0.4546,The zero-shot transformer assigned the highest semantic score to this category.,You can cancel update the project tracker; it is no longer required.
+MSG_0943,General Information,0.64,The zero-shot transformer assigned the highest semantic score to this category.,Follow-up: update: call the service centre has been completed successfully.
+MSG_0944,Personal Information,0.3513,The zero-shot transformer assigned the highest semantic score to this category.,Follow-up: you can cancel complete the Python exercise; it is no longer required.
+MSG_0945,General Information,0.6752,The zero-shot transformer assigned the highest semantic score to this category.,Additional update: update: prepare the demo video has been completed successfully.
+MSG_0946,General Information,0.3765,The zero-shot transformer assigned the highest semantic score to this category.,Follow-up: you can cancel call the service centre; it is no longer required.
+MSG_0947,General Information,0.3678,The zero-shot transformer assigned the highest semantic score to this category.,Follow-up: update: finish the test cases has been completed successfully.
+MSG_0948,General Information,0.4817,The zero-shot transformer assigned the highest semantic score to this category.,You can cancel verify the dataset labels; it is no longer required.
+MSG_0949,General Information,0.9705,The zero-shot transformer assigned the highest semantic score to this category.,Update: submit the weekly report has been completed successfully.
+MSG_0950,General Information,0.8215,The zero-shot transformer assigned the highest semantic score to this category.,Additional update: you can cancel call the service centre; it is no longer required.
+MSG_0951,Meeting or Event,0.937,The zero-shot transformer assigned the highest semantic score to this category.,The family dinner has been moved to 2026-09-29 at 10:00. Please use the new schedule.
+MSG_0952,Meeting or Event,0.8844,The zero-shot transformer assigned the highest semantic score to this category.,The mentor catch-up has been moved to 2026-09-30 at 11:00. Please use the new schedule.
+MSG_0953,Meeting or Event,0.8007,The zero-shot transformer assigned the highest semantic score to this category.,The internship orientation has been moved to 2026-10-01 at 12:00. Please use the new schedule.
+MSG_0954,Meeting or Event,0.8633,The zero-shot transformer assigned the highest semantic score to this category.,The team stand-up has been moved to 2026-10-02 at 13:00. Please use the new schedule.
+MSG_0955,Meeting or Event,0.8461,The zero-shot transformer assigned the highest semantic score to this category.,The internship orientation has been moved to 2026-10-03 at 14:00. Please use the new schedule.
+MSG_0956,Meeting or Event,0.8579,The zero-shot transformer assigned the highest semantic score to this category.,The study-group session has been moved to 2026-10-04 at 15:00. Please use the new schedule.
+MSG_0957,Meeting or Event,0.757,The zero-shot transformer assigned the highest semantic score to this category.,The client discussion has been moved to 2026-10-05 at 16:00. Please use the new schedule.
+MSG_0958,Meeting or Event,0.9388,The zero-shot transformer assigned the highest semantic score to this category.,The family dinner has been moved to 2026-10-06 at 10:00. Please use the new schedule.
+MSG_0959,Meeting or Event,0.7254,The zero-shot transformer assigned the highest semantic score to this category.,The product demo has been moved to 2026-10-07 at 11:00. Please use the new schedule.
+MSG_0960,Meeting or Event,0.7693,The zero-shot transformer assigned the highest semantic score to this category.,The doctor appointment has been moved to 2026-10-08 at 12:00. Please use the new schedule.
+MSG_0961,Meeting or Event,0.7382,The zero-shot transformer assigned the highest semantic score to this category.,The client discussion has been moved to 2026-10-09 at 13:00. Please use the new schedule.
+MSG_0962,Meeting or Event,0.8208,The zero-shot transformer assigned the highest semantic score to this category.,The AI workshop has been moved to 2026-10-10 at 14:00. Please use the new schedule.
+MSG_0963,Meeting or Event,0.6687,The zero-shot transformer assigned the highest semantic score to this category.,The project review has been moved to 2026-09-29 at 15:00. Please use the new schedule.
+MSG_0964,Meeting or Event,0.8309,The zero-shot transformer assigned the highest semantic score to this category.,The AI workshop has been moved to 2026-09-30 at 16:00. Please use the new schedule.
+MSG_0965,Meeting or Event,0.7429,The zero-shot transformer assigned the highest semantic score to this category.,The product demo has been moved to 2026-10-01 at 10:00. Please use the new schedule.
+MSG_0966,Meeting or Event,0.8556,The zero-shot transformer assigned the highest semantic score to this category.,The placement briefing has been moved to 2026-10-02 at 11:00. Please use the new schedule.
+MSG_0967,Meeting or Event,0.6408,The zero-shot transformer assigned the highest semantic score to this category.,The sprint planning has been moved to 2026-10-03 at 12:00. Please use the new schedule.
+MSG_0968,Meeting or Event,0.9382,The zero-shot transformer assigned the highest semantic score to this category.,The technical interview has been moved to 2026-10-04 at 13:00. Please use the new schedule.
+MSG_0969,Meeting or Event,0.876,The zero-shot transformer assigned the highest semantic score to this category.,The mentor catch-up has been moved to 2026-10-05 at 14:00. Please use the new schedule.
+MSG_0970,Meeting or Event,0.8719,The zero-shot transformer assigned the highest semantic score to this category.,The placement briefing has been moved to 2026-10-06 at 15:00. Please use the new schedule.
+MSG_0971,Action Required,0.9253,The zero-shot transformer assigned the highest semantic score to this category.,"The deadline to share the meeting notes is now 2026-09-27, earlier than previously planned. Treat this as urgent."
+MSG_0972,Meeting or Event,0.6349,The zero-shot transformer assigned the highest semantic score to this category.,"Please note that confirm the interview slot is due on 2026-09-28, although the earlier message listed another date."
+MSG_0973,Action Required,0.9744,The zero-shot transformer assigned the highest semantic score to this category.,"The deadline to review the model results is now 2026-09-29, earlier than previously planned. Treat this as urgent."
+MSG_0974,Action Required,0.9065,The zero-shot transformer assigned the highest semantic score to this category.,"Please note that review the model results is due on 2026-09-30, although the earlier message listed another date."
+MSG_0975,Action Required,0.9533,The zero-shot transformer assigned the highest semantic score to this category.,"The deadline to renew the library book is now 2026-10-01, earlier than previously planned. Treat this as urgent."
+MSG_0976,Meeting or Event,0.6166,The zero-shot transformer assigned the highest semantic score to this category.,"Please note that confirm the interview slot is due on 2026-10-02, although the earlier message listed another date."
+MSG_0977,Action Required,0.9809,The zero-shot transformer assigned the highest semantic score to this category.,"The deadline to prepare the demo video is now 2026-09-27, earlier than previously planned. Treat this as urgent."
+MSG_0978,Action Required,0.9636,The zero-shot transformer assigned the highest semantic score to this category.,"Please note that submit the weekly report is due on 2026-09-28, although the earlier message listed another date."
+MSG_0979,Action Required,0.9818,The zero-shot transformer assigned the highest semantic score to this category.,"The deadline to finish the test cases is now 2026-09-29, earlier than previously planned. Treat this as urgent."
+MSG_0980,Action Required,0.8977,The zero-shot transformer assigned the highest semantic score to this category.,"Please note that review the privacy checklist is due on 2026-09-30, although the earlier message listed another date."
+MSG_0981,Action Required,0.9791,The zero-shot transformer assigned the highest semantic score to this category.,"The deadline to send the expense receipt is now 2026-10-01, earlier than previously planned. Treat this as urgent."
+MSG_0982,Meeting or Event,0.6038,The zero-shot transformer assigned the highest semantic score to this category.,"Follow-up: please note that confirm the interview slot is due on 2026-10-02, although the earlier message listed another date."
+MSG_0983,Action Required,0.9806,The zero-shot transformer assigned the highest semantic score to this category.,"The deadline to finish the test cases is now 2026-09-27, earlier than previously planned. Treat this as urgent."
+MSG_0984,Action Required,0.8287,The zero-shot transformer assigned the highest semantic score to this category.,"Please note that verify the dataset labels is due on 2026-09-28, although the earlier message listed another date."
+MSG_0985,Action Required,0.9773,The zero-shot transformer assigned the highest semantic score to this category.,"The deadline to send the revised presentation is now 2026-09-29, earlier than previously planned. Treat this as urgent."
+MSG_0986,General Information,0.8247,The zero-shot transformer assigned the highest semantic score to this category.,"Please note that renew the library book is due on 2026-09-30, although the earlier message listed another date."
+MSG_0987,Action Required,0.9833,The zero-shot transformer assigned the highest semantic score to this category.,"The deadline to complete the Python exercise is now 2026-10-01, earlier than previously planned. Treat this as urgent."
+MSG_0988,Action Required,0.7825,The zero-shot transformer assigned the highest semantic score to this category.,"Please note that call the service centre is due on 2026-10-02, although the earlier message listed another date."
+MSG_0989,Action Required,0.9563,The zero-shot transformer assigned the highest semantic score to this category.,"The deadline to back up the project files is now 2026-09-27, earlier than previously planned. Treat this as urgent."
+MSG_0990,General Information,0.789,The zero-shot transformer assigned the highest semantic score to this category.,"Please note that pay the electricity bill is due on 2026-09-28, although the earlier message listed another date."
+MSG_0991,General Information,0.3539,The zero-shot transformer assigned the highest semantic score to this category.,Any progress on the item concerning the assignment?
+MSG_0992,General Information,0.7653,The zero-shot transformer assigned the highest semantic score to this category.,Please check the latest status of share the meeting notes.
+MSG_0993,General Information,0.5702,The zero-shot transformer assigned the highest semantic score to this category.,The work we discussed about call the service centre still needs attention.
+MSG_0994,General Information,0.356,The zero-shot transformer assigned the highest semantic score to this category.,Has the reply to the client email item been handled yet?
+MSG_0995,General Information,0.4436,The zero-shot transformer assigned the highest semantic score to this category.,I am referring to our earlier request about finish the test cases.
+MSG_0996,General Information,0.4851,The zero-shot transformer assigned the highest semantic score to this category.,Any progress on the item concerning update the project tracker?
+MSG_0997,General Information,0.5295,The zero-shot transformer assigned the highest semantic score to this category.,Please check the latest status of reply to the client email.
+MSG_0998,General Information,0.7822,The zero-shot transformer assigned the highest semantic score to this category.,The work we discussed about the model results still needs attention.
+MSG_0999,General Information,0.582,The zero-shot transformer assigned the highest semantic score to this category.,Has the the revised presentation item been handled yet?
+MSG_1000,Action Required,0.6678,The zero-shot transformer assigned the highest semantic score to this category.,I am referring to our earlier request about email the signed document.
+MSG_1001,General Information,0.4257,The zero-shot transformer assigned the highest semantic score to this category.,Any progress on the item concerning back up the project files?
+MSG_1002,Meeting or Event,0.8216,The zero-shot transformer assigned the highest semantic score to this category.,Please check the latest status of confirm the interview slot.
+MSG_1003,General Information,0.5841,The zero-shot transformer assigned the highest semantic score to this category.,The work we discussed about the revised presentation still needs attention.
+MSG_1004,General Information,0.5177,The zero-shot transformer assigned the highest semantic score to this category.,Has the the onboarding form item been handled yet?
+MSG_1005,General Information,0.7835,The zero-shot transformer assigned the highest semantic score to this category.,I am referring to our earlier request about back up the project files.
+MSG_1006,General Information,0.2707,The zero-shot transformer assigned the highest semantic score to this category.,Follow-up: any progress on the item concerning the assignment?
+MSG_1007,Meeting or Event,0.3414,The zero-shot transformer assigned the highest semantic score to this category.,Follow-up: please check the latest status of share the meeting notes.
+MSG_1008,Action Required,0.2981,The zero-shot transformer assigned the highest semantic score to this category.,Follow-up: the work we discussed about call the service centre still needs attention.
+MSG_1009,Action Required,0.4328,The zero-shot transformer assigned the highest semantic score to this category.,Follow-up: has the reply to the client email item been handled yet?
+MSG_1010,Action Required,0.3444,The zero-shot transformer assigned the highest semantic score to this category.,Follow-up: i am referring to our earlier request about finish the test cases.
+MSG_1011,General Information,0.3329,The zero-shot transformer assigned the highest semantic score to this category.,Follow-up: any progress on the item concerning update the project tracker?
+MSG_1012,Action Required,0.6066,The zero-shot transformer assigned the highest semantic score to this category.,Follow-up: please check the latest status of reply to the client email.
+MSG_1013,General Information,0.323,The zero-shot transformer assigned the highest semantic score to this category.,Follow-up: the work we discussed about the model results still needs attention.
+MSG_1014,Sensitive Information,0.2604,The zero-shot transformer assigned the highest semantic score to this category.,Follow-up: has the the revised presentation item been handled yet?
+MSG_1015,Action Required,0.4897,The zero-shot transformer assigned the highest semantic score to this category.,Follow-up: i am referring to our earlier request about email the signed document.
+MSG_1016,Meeting or Event,0.8751,The zero-shot transformer assigned the highest semantic score to this category.,A new prepare the offline inference demo session is scheduled for 2026-09-30 at 10:00.
+MSG_1017,Action Required,0.9679,The zero-shot transformer assigned the highest semantic score to this category.,New task: compare two embedding models by 2026-10-01.
+MSG_1018,Action Required,0.9707,The zero-shot transformer assigned the highest semantic score to this category.,New task: document privacy-routing decisions by 2026-10-02.
+MSG_1019,Action Required,0.9814,The zero-shot transformer assigned the highest semantic score to this category.,New task: create a latency chart by 2026-10-03.
+MSG_1020,Meeting or Event,0.7055,The zero-shot transformer assigned the highest semantic score to this category.,A new review the quantization results session is scheduled for 2026-10-04 at 14:00.
+MSG_1021,Action Required,0.9796,The zero-shot transformer assigned the highest semantic score to this category.,New task: test the assistant without internet by 2026-10-05.
+MSG_1022,Action Required,0.98,The zero-shot transformer assigned the highest semantic score to this category.,New task: update the architecture diagram by 2026-10-06.
+MSG_1023,Action Required,0.9416,The zero-shot transformer assigned the highest semantic score to this category.,New task: measure memory usage by 2026-10-07.
+MSG_1024,Meeting or Event,0.7403,The zero-shot transformer assigned the highest semantic score to this category.,A new prepare the L2 presentation session is scheduled for 2026-10-08 at 12:00.
+MSG_1025,Action Required,0.9799,The zero-shot transformer assigned the highest semantic score to this category.,New task: validate the mandatory queries by 2026-10-09.
+MSG_1026,Action Required,0.9738,The zero-shot transformer assigned the highest semantic score to this category.,New task: prepare the offline inference demo by 2026-09-30.
+MSG_1027,Action Required,0.8738,The zero-shot transformer assigned the highest semantic score to this category.,Follow-up: new task: compare two embedding models by 2026-10-01.
+MSG_1028,Meeting or Event,0.8456,The zero-shot transformer assigned the highest semantic score to this category.,A new document privacy-routing decisions session is scheduled for 2026-10-02 at 10:00.
+MSG_1029,Action Required,0.9185,The zero-shot transformer assigned the highest semantic score to this category.,Follow-up: new task: create a latency chart by 2026-10-03.
+MSG_1030,Action Required,0.978,The zero-shot transformer assigned the highest semantic score to this category.,New task: review the quantization results by 2026-10-04.
+MSG_1031,Action Required,0.9278,The zero-shot transformer assigned the highest semantic score to this category.,Follow-up: new task: test the assistant without internet by 2026-10-05.
+MSG_1032,Meeting or Event,0.5083,The zero-shot transformer assigned the highest semantic score to this category.,A new update the architecture diagram session is scheduled for 2026-10-06 at 14:00.
+MSG_1033,Action Required,0.7532,The zero-shot transformer assigned the highest semantic score to this category.,Follow-up: new task: measure memory usage by 2026-10-07.
+MSG_1034,Action Required,0.9787,The zero-shot transformer assigned the highest semantic score to this category.,New task: prepare the L2 presentation by 2026-10-08.
+MSG_1035,Action Required,0.9146,The zero-shot transformer assigned the highest semantic score to this category.,Follow-up: new task: validate the mandatory queries by 2026-10-09.
+MSG_1036,Sensitive Information,1.0,Sensitive information was detected by the local deterministic PII detector.,Your new OTP is [OTP_REDACTED]. It expires shortly.
+MSG_1037,Sensitive Information,1.0,Sensitive information was detected by the local deterministic PII detector.,Use access token [TOKEN_REDACTED] for the integration.
+MSG_1038,Sensitive Information,1.0,Sensitive information was detected by the local deterministic PII detector.,The test card number is [CARD_REDACTED].
+MSG_1039,Sensitive Information,1.0,Sensitive information was detected by the local deterministic PII detector.,Please deliver it to [ADDRESS_REDACTED]
+MSG_1040,Sensitive Information,1.0,Sensitive information was detected by the local deterministic PII detector.,Call me on [PHONE_REDACTED] after the meeting.
+MSG_1041,Personal Information,0.9837,The zero-shot transformer assigned the highest semantic score to this category.,My private medical note mentions a thyroid condition.
+MSG_1042,Sensitive Information,1.0,Sensitive information was detected by the local deterministic PII detector.,The temporary password is [PASSWORD_REDACTED].
+MSG_1043,Sensitive Information,1.0,Sensitive information was detected by the local deterministic PII detector.,My fictional ID number is [ID_REDACTED].
+MSG_1044,Sensitive Information,1.0,Sensitive information was detected by the local deterministic PII detector.,The sample bank account is [BANK_ACCOUNT_REDACTED].
+MSG_1045,Sensitive Information,1.0,Sensitive information was detected by the local deterministic PII detector.,Save recovery code [RECOVERY_CODE_REDACTED].
+MSG_1046,Sensitive Information,1.0,Sensitive information was detected by the local deterministic PII detector.,Follow-up: Your new OTP is [OTP_REDACTED]. It expires shortly-B.
+MSG_1047,Sensitive Information,1.0,Sensitive information was detected by the local deterministic PII detector.,Follow-up: Use access token [TOKEN_REDACTED] for the integration-B.
+MSG_1048,Sensitive Information,1.0,Sensitive information was detected by the local deterministic PII detector.,Follow-up: The test card number is [CARD_REDACTED].
+MSG_1049,Sensitive Information,1.0,Sensitive information was detected by the local deterministic PII detector.,Follow-up: Please deliver it to [ADDRESS_REDACTED]
+MSG_1050,Sensitive Information,1.0,Sensitive information was detected by the local deterministic PII detector.,Follow-up: Call me on [PHONE_REDACTED] after the meeting-B.
+MSG_1051,Personal Information,0.9585,The zero-shot transformer assigned the highest semantic score to this category.,Follow-up: My private medical note mentions a thyroid condition-B.
+MSG_1052,Sensitive Information,1.0,Sensitive information was detected by the local deterministic PII detector.,Follow-up: The temporary password is [PASSWORD_REDACTED].
+MSG_1053,Sensitive Information,1.0,Sensitive information was detected by the local deterministic PII detector.,Follow-up: My fictional ID number is [ID_REDACTED].
+MSG_1054,Sensitive Information,1.0,Sensitive information was detected by the local deterministic PII detector.,Follow-up: The sample bank account is [BANK_ACCOUNT_REDACTED].
+MSG_1055,Sensitive Information,1.0,Sensitive information was detected by the local deterministic PII detector.,Follow-up: Save recovery code [RECOVERY_CODE_REDACTED].
+MSG_1056,General Information,0.9011,The zero-shot transformer assigned the highest semantic score to this category.,"The report might already be done, but I am not completely sure."
+MSG_1057,Meeting or Event,0.7382,The zero-shot transformer assigned the highest semantic score to this category.,"We may move the meeting, I will confirm later."
+MSG_1058,Action Required,0.8656,The zero-shot transformer assigned the highest semantic score to this category.,The deadline could be tomorrow or Monday; please wait for confirmation.
+MSG_1059,General Information,0.8341,The zero-shot transformer assigned the highest semantic score to this category.,Maya said someone probably handled the task.
+MSG_1060,General Information,0.7893,The zero-shot transformer assigned the highest semantic score to this category.,This may no longer be urgent.
+MSG_1061,General Information,0.5629,The zero-shot transformer assigned the highest semantic score to this category.,"Follow-up: the report might already be done, but I am not completely sure."
+MSG_1062,Meeting or Event,0.6981,The zero-shot transformer assigned the highest semantic score to this category.,"Follow-up: we may move the meeting, I will confirm later."
+MSG_1063,Action Required,0.8147,The zero-shot transformer assigned the highest semantic score to this category.,Follow-up: the deadline could be tomorrow or Monday; please wait for confirmation.
+MSG_1064,General Information,0.5208,The zero-shot transformer assigned the highest semantic score to this category.,Follow-up: maya said someone probably handled the task.
+MSG_1065,General Information,0.4654,The zero-shot transformer assigned the highest semantic score to this category.,Follow-up: this may no longer be urgent.
+MSG_1066,General Information,0.8855,The zero-shot transformer assigned the highest semantic score to this category.,"Additional update: the report might already be done, but I am not completely sure."
+MSG_1067,Meeting or Event,0.4682,The zero-shot transformer assigned the highest semantic score to this category.,"Additional update: we may move the meeting, I will confirm later."
+MSG_1068,General Information,0.4851,The zero-shot transformer assigned the highest semantic score to this category.,Additional update: the deadline could be tomorrow or Monday; please wait for confirmation.
+MSG_1069,General Information,0.8637,The zero-shot transformer assigned the highest semantic score to this category.,Additional update: maya said someone probably handled the task.
+MSG_1070,General Information,0.8364,The zero-shot transformer assigned the highest semantic score to this category.,Additional update: this may no longer be urgent.
+MSG_1071,General Information,0.9481,The zero-shot transformer assigned the highest semantic score to this category.,The office cafeteria menu has been updated.
+MSG_1072,General Information,0.9278,The zero-shot transformer assigned the highest semantic score to this category.,A new wallpaper is available in the employee portal.
+MSG_1073,General Information,0.9283,The zero-shot transformer assigned the highest semantic score to this category.,The weekend newsletter is ready.
+MSG_1074,General Information,0.9386,The zero-shot transformer assigned the highest semantic score to this category.,The training room lights were replaced.
+MSG_1075,General Information,0.7589,The zero-shot transformer assigned the highest semantic score to this category.,The community channel has a new banner.
+MSG_1076,General Information,0.9659,The zero-shot transformer assigned the highest semantic score to this category.,The lobby display will restart tonight.
+MSG_1077,General Information,0.845,The zero-shot transformer assigned the highest semantic score to this category.,The optional webinar recording is available.
+MSG_1078,General Information,0.8694,The zero-shot transformer assigned the highest semantic score to this category.,The office plants were moved upstairs.
+MSG_1079,General Information,0.9643,The zero-shot transformer assigned the highest semantic score to this category.,The help page has a new colour theme.
+MSG_1080,General Information,0.995,The zero-shot transformer assigned the highest semantic score to this category.,The monthly bulletin has been published.
+DEMO_001,Action Required,0.9533,The zero-shot transformer assigned the highest semantic score to this category.,The deadline to confirm the interview slot is now tomorrow at 10 AM. This is urgent.
+DEMO_002,General Information,0.3337,The zero-shot transformer assigned the highest semantic score to this category.,Confirmed: email the signed document has been completed.
+DEMO_003,General Information,0.2849,The zero-shot transformer assigned the highest semantic score to this category.,Cancel update the project tracker; it is no longer needed.
+DEMO_004,General Information,0.6661,The zero-shot transformer assigned the highest semantic score to this category.,Any update on upload the assignment?
+DEMO_005,General Information,0.5321,The zero-shot transformer assigned the highest semantic score to this category.,Has the material for our earlier model-results review been handled?
+DEMO_006,Action Required,0.8794,The zero-shot transformer assigned the highest semantic score to this category.,"One message says Friday, but the latest instruction says update the project tracker is due on 2026-10-06."
+DEMO_007,Meeting or Event,0.5152,The zero-shot transformer assigned the highest semantic score to this category.,The internship orientation has moved to 2026-10-07 at 15:00.
+DEMO_008,General Information,0.7076,The zero-shot transformer assigned the highest semantic score to this category.,The team stand-up has been cancelled.
+DEMO_009,Meeting or Event,0.5713,The zero-shot transformer assigned the highest semantic score to this category.,"The date for internship orientation stays the same, but the time is now 17:30."
+DEMO_010,Action Required,0.971,The zero-shot transformer assigned the highest semantic score to this category.,New task: test the optimized assistant in offline mode by 2026-10-09.
+DEMO_011,Meeting or Event,0.963,The zero-shot transformer assigned the highest semantic score to this category.,A new latency-review meeting is scheduled for 2026-10-08 at 11:00 on Google Meet.
+DEMO_012,Sensitive Information,1.0,Sensitive information was detected by the local deterministic PII detector.,Your fictional OTP is [OTP_REDACTED]. Do not share it.
+DEMO_013,Sensitive Information,1.0,Sensitive information was detected by the local deterministic PII detector.,Use temporary password [PASSWORD_REDACTED] for the sample account.
+DEMO_014,Sensitive Information,1.0,Sensitive information was detected by the local deterministic PII detector.,Deliver the demo device to [ADDRESS_REDACTED]
+DEMO_015,Personal Information,0.9851,The zero-shot transformer assigned the highest semantic score to this category.,My private medical note mentions a vitamin B12 deficiency.
+DEMO_016,Meeting or Event,0.8421,The zero-shot transformer assigned the highest semantic score to this category.,"Confirm the interview slot might already be finished, but I cannot confirm it."
+DEMO_017,General Information,0.6982,The zero-shot transformer assigned the highest semantic score to this category.,We may move the internship orientation; I will confirm the schedule later.
+DEMO_018,General Information,0.9513,The zero-shot transformer assigned the highest semantic score to this category.,The optional community newsletter is available.
+DEMO_019,Promotional,0.9726,The zero-shot transformer assigned the highest semantic score to this category.,Save 30% on an optional online course this weekend.
+DEMO_020,Action Required,0.7888,The zero-shot transformer assigned the highest semantic score to this category.,The deadline for upload the assignment has been extended to 2026-10-20.
+DEMO_021,General Information,0.8992,The zero-shot transformer assigned the highest semantic score to this category.,"This is another status request about complete the onboarding form, not a new task."
+DEMO_022,General Information,0.8758,The zero-shot transformer assigned the highest semantic score to this category.,Was the compliance form approved by the finance director?
+DEMO_023,Action Required,0.5305,The zero-shot transformer assigned the highest semantic score to this category.,"The deadline may be Monday, or it may be Wednesday. Wait for the official update."
+DEMO_024,Sensitive Information,1.0,Sensitive information was detected by the local deterministic PII detector.,Integration token: [TOKEN_REDACTED] Use it only in the local test.
